@@ -1,0 +1,14 @@
+# Rules the browser enforces on every page and file of the planner.
+# Cloudflare reads this file and adds these headers to what it serves. The file itself is never served.
+# tests/paths/serve.js sends the same headers, so every browser test runs under them. Why each line is here: docs/DEPLOY.md
+
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: no-referrer
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+
+# The free workers.dev address is for testing. This keeps it out of search results, so students only find the permanent address.
+https://:worker.:subdomain.workers.dev/*
+  X-Robots-Tag: noindex

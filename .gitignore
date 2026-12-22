@@ -1,0 +1,18 @@
+node_modules/
+dist/
+.DS_Store
+.env*
+# never commit a real transcript
+*.pdf
+*ranscript*.txt
+tools/gt/
+*.png
+# what the browser tests leave behind
+test-results/
+playwright-report/
+__pycache__/
+# copies of app/ taken before big changes
+backups/
+# what Cloudflare's deploy tool writes while it works
+.cloudflare/
+.wrangler/

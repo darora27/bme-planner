@@ -1,0 +1,98 @@
+CSE 6040|core|a|Python for data work, from cleaning it to modeling it.
+ISYE 6501|core|a|A tour of the main analytics models and when to use each one.
+CSE 6242|core|a|Working with large data sets and turning them into visuals.
+MGT 6203|core|ab|Using analytics on marketing, finance and operations problems.
+APPH 6231|B|s|How the brain and muscles control movement.
+APPH 6400|B|nm|The anatomy of the human brain and nerves.
+BMED 6042|B|m|How the organs work, with models behind them.
+BMED 6781|B4|nm|Diseases of the brain and nerves, seen from the clinic.
+BMED 6793|B|m|
+CHEM 6501|B|t|Proteins, enzymes and the chemistry inside cells.
+CHEM 6573|B|t|How DNA, RNA and proteins work at the molecular level.
+APPH 6225|D|am|Statistics for health and movement research.
+BMED 6211|D|am|AI and data science for health records and medicine.
+BMED 6517|D|am|Machine learning on biological data.
+CHEM 6481|D|t|Predicting how materials behave from the molecules up.
+ISYE 6740|DS|a|The math and code behind machine learning.
+ECE 6250|D|ia|Processing signals such as sound, sensors and scans.
+ECE 6254|D|a|The statistics behind machine learning.
+ECE 6270|D|a|Solving optimization problems that have one best answer.
+ECE 6500|D|i|Breaking signals into frequencies, the math behind many scanners.
+ECE 6552|D|d|Controlling systems that do not behave in straight lines.
+ECE 6605|D|a|How much information a signal can carry.
+ECE 7750|D|a|The linear algebra and probability under machine learning.
+AE 6009|E|s|How thick and thin fluids flow.
+AE 6511|E|d|Steering vehicles along the best path.
+BMED 6210|E2|i|How MRI makes a picture, from physics to scans.
+BMED 6739|E|d|Robots for surgery, rehab and care.
+BMED 6743|E1|s|How bone, tendon and soft tissue carry load.
+BMED 6754|E1|sa|Computer models of how tissue deforms.
+BMED 6780|E2|ia|Finding and measuring things in medical images with code.
+BMED 6785|E2|i|How modern microscopes work and what they can show.
+BMED 6786|E2|i|X-ray, CT, ultrasound, MRI and nuclear imaging in one class.
+BMED 6791|E4|nd|Turning brain and nerve technology into treatments.
+BMED 6779|E|t|Growing cells at scale to make drugs.
+BMED 6720|E1|t|
+CHBE 6260|E|t|How molecules move through fluids and membranes.
+CHBE 6500|E|ta|Writing chemical and biological processes as equations.
+ECE 6510|E|i|Lasers, light and the devices that control it.
+ECE 6550|E|d|The base class for controlling robots and machines.
+ECE 6553|E|d|Finding the best way to control a system.
+ISYE 7751|EO|a|Models for data where many uncertain things are connected.
+ISYE 7406|ES|a|Hands on data mining, from regression to trees and beyond.
+ME 6124|E|s|The method behind most stress simulation software.
+ME 6201|E|s|The shared math of solids and fluids.
+ME 6401|E|d|Modeling and controlling mechanical systems.
+ME 6441|E|sd|How bodies and machines move in three dimensions.
+ME 6449|E|d|Sensors and how to read them.
+ME 6460|E|d|Tiny machines built on chips.
+ME 6601|E|s|Graduate fluid mechanics from the ground up.
+MSE 6405|E|t|Materials built at the nanometer scale.
+MSE 6768|E|t|How a polymer's structure sets its properties.
+BMED 6775|1|d|
+BMED 6777|3|t|
+BMED 6776|3|tm|Engineering the immune system, including vaccines and cancer therapy.
+BMED 6782|3|t|How cells sense and respond, and how to engineer them.
+BMED 6794|3|t|
+BMED 7310|3|t|Growing and guiding stem cells for treatment.
+BMED 7510|3|t|
+BMED 6763|4|nd|New tools for recording from and stimulating the brain.
+BMED 7610|4|na|Modeling how neurons and networks compute.
+BMED 6787|X|nd|
+CS 6440|X|am|
+CS 7641|SX|a|A broad machine learning class. Project heavy.
+CSE 6740|S|a|The math and code behind machine learning.
+ISYE 6402|S|ab|Forecasting data that changes over time.
+ISYE 6404|S|a|Statistics that does not assume a bell curve.
+ISYE 6405|S|a|Statistics for improving how things are made.
+ISYE 6412|S|a|The theory behind estimation and testing.
+ISYE 6413|S|ad|Planning experiments so the results mean something.
+ISYE 6414|SX|a|Regression, from simple lines to real data problems.
+ISYE 6416|S|a|Statistics done with computing, such as simulation and sampling.
+ISYE 6805|S|d|Predicting when parts and products fail.
+ISYE 7401|S|a|Regression and modeling at a deeper level.
+ISYE 6230|O|b|Making decisions and bids when others are deciding too.
+ISYE 6333|O|b|Optimization for supply chains, part one.
+ISYE 6334|O|b|Optimization for supply chains, part two.
+ISYE 6644|OX|a|Building computer simulations of real systems, like a clinic or a warehouse.
+ISYE 6650|OX|a|Modeling random events such as lines, demand and failures.
+ISYE 6663|O|a|Optimization when the math is not a straight line.
+ISYE 6669|O|a|The standard graduate optimization class.
+ISYE 6679|O|a|How optimization software solves big problems.
+ISYE 6832|O|a|The theory behind good simulations.
+ISYE 7683|O|a|Theory class on nonlinear optimization.
+ISYE 7686|O|a|Theory class on networks and combinations.
+ISYE 7687|O|a|Theory class on yes or no decisions in optimization.
+MGT 6046|Z|b|Using data analytics on accounting problems.
+MGT 6080|Z|b|How stocks, bonds and portfolios work.
+MGT 6086|Z|b|How startups are funded and how private equity deals work.
+MGT 6214|Z|ab|An analytics project with a real company.
+MGT 6310|Z|ab|
+MGT 6311|Z|b|Marketing through search, social and the web.
+MGT 6314|Z|ab|Using data to learn what customers want.
+MGT 6400|Z|ab|
+MGT 6401|Z|b|Models for moving and storing goods.
+MGT 6450|Z|b|
+MGT 6655|Z|ab|Cleaning business data and presenting it clearly.
+MGT 6725|Z|b|Security rules and planning for companies.
+MGT 6726|Z|bh|Privacy law and policy for technology.

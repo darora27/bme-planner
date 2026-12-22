@@ -1,0 +1,62 @@
+// The header buttons that are symbols keep their names. Run with node tests/test-symbols.js
+//
+// On December 21, 2026 the owner asked for Stack, Flat, Build, Optimize and More to be symbols, not words,
+// so the header looks less crowded. Later that night he asked for Tiers and the lines menu too. A symbol with no name is a blank button to a screen reader, and a student
+// who rests the mouse on it gets no hint. So each one keeps its name in aria-label (what a screen reader says)
+// and in title (the small label that shows when the mouse rests on it).
+const fs = require('fs'), path = require('path'), A = require('assert');
+const APP = path.join(__dirname, '..', 'app');
+const html = fs.readFileSync(path.join(APP, 'index.html'), 'utf8'), ui = fs.readFileSync(path.join(APP, 'ui.js'), 'utf8');
+
+// The whole button whose opening tag has this in it, or null.
+const button = (page, mark) => { const at = page.indexOf(mark), open = at < 0 ? -1 : page.lastIndexOf('<button', at), end = page.indexOf('</button>', at);
+  return open < 0 || end < 0 || page.indexOf('>', open) < at ? null : page.slice(open, end); };
+const attr = (b, name) => (b.slice(0, b.indexOf('>')).match(new RegExp(`\\s${name}="([^"]*)"`)) || [])[1];
+// What a student can read on the button. The drawing is taken out first.
+const words = b => b.slice(b.indexOf('>') + 1).replace(/<svg[\s\S]*?<\/svg>/g, '').replace(/<[^>]+>/g, '').trim();
+// What is wrong with a symbol button, or '' when it is fine.
+function wrong(b, name, allowed = '') {
+  if (!b) return 'the button is missing';
+  if (attr(b, 'aria-label') !== name) return `aria-label should be "${name}" so a screen reader can say it`;
+  if (!(attr(b, 'title') || '').startsWith(name)) return `title should start with "${name}" so the name shows when the mouse rests on it`;
+  if (!/<svg[^>]*aria-hidden="true"/.test(b)) return 'it should hold a drawing that screen readers skip';
+  if (words(b) !== allowed) return `it should show a symbol and no words, but it says "${words(b)}"`;
+  return ''; }
+
+const SYMBOLS = [['data-view="stack"', 'Stack'], ['data-view="flat"', 'Flat'], ['id="tiers"', 'Tiers'], ['id="build"', 'Build'], ['id="opt"', 'Optimize', 'Electives'], ['id="morebtn"', 'More']];
+for (const [mark, name, allowed] of SYMBOLS) A.strictEqual(wrong(button(html, mark), name, allowed), '', `${name} in app/index.html`);
+
+// Optimize is the one button whose name changes while the page is open. In a masters plan it reads Electives.
+// Setting its words the old way would wipe the drawing out, so the name goes on the label and the tooltip.
+A.ok(!/\$\('opt'\)\.(textContent|innerText|innerHTML)\s*=/.test(ui), "ui.js sets the words on the Optimize button, which erases its symbol. Set its aria-label and title.");
+A.ok(/\$\('opt'\)\.setAttribute\('aria-label'/.test(ui), 'ui.js should keep the name of the Optimize button up to date in aria-label');
+A.ok(/<button id="opt"[^>]*>[\s\S]*?<span>Electives<\/span><\/button>/.test(html), 'the Optimize button carries the word Electives for a masters plan');
+
+// Optimize is a target, two rings and a dot. The owner picked it himself from a numbered sheet of 14 on December 22, 2026,
+// after turning down the sum sign and then a small graph. A new drawing here should be one he chose.
+const opt = button(html, 'id="opt"');
+A.strictEqual((opt.match(/<circle cx="10" cy="10"/g) || []).length, 3, 'the Optimize button should hold the target he picked: two rings and a dot, all around the middle');
+A.ok(!/<path/.test(opt), 'the Optimize drawing is circles only. A path here means the sum sign or the graph is back');
+
+// The lines menu is a symbol too, and it is still the same real menu underneath. Its three choices keep their words,
+// and its box carries a drawing for each choice so the header shows which one is on.
+const box = (html.match(/<span id="linesbox" class="pick" data-v="direct">([\s\S]*?)<\/span>/) || [])[1] || '';
+A.ok(box, 'the lines menu should sit in a box with id linesbox that starts on direct, the choice a new student gets');
+for (const g of ['la', 'ld', 'ln']) A.ok(new RegExp(`<g class="${g}">`).test(box), `the lines box should hold a drawing with class ${g}`);
+A.ok(/<svg[^>]*aria-hidden="true"/.test(box), 'screen readers should skip the drawing and read the menu');
+A.ok(/<select id="lines" aria-label="Which lines to show" title="Lines[^"]*">/.test(box), 'the lines menu keeps its name and gets a tooltip that starts with Lines');
+A.deepStrictEqual([...box.matchAll(/<option value="(\w+)">([^<]+)<\/option>/g)].map(m => m[1] + ': ' + m[2]), ['all: All lines', 'direct: Direct lines', 'none: No lines'], 'the three choices keep their words');
+A.ok(/\$\('linesbox'\)\.dataset\.v = ui\.lines/.test(ui), 'ui.js should tell the lines box which choice is on, so the right drawing shows');
+
+// Two sentences on the page name a header button. With no word on the button, each one shows the button's own drawing
+// next to the name. sym() copies the drawing from the header, so a sentence can never show an old symbol.
+A.ok(ui.includes("sym = i => $(i).querySelector('svg').outerHTML"), 'ui.js should have sym(), which copies the drawing from a header button');
+A.ok(ui.includes("Press Optimize${gr ? '' : `, the ${sym('opt')} button at the top,`}"), 'the message that says to press Optimize should show the Optimize symbol');
+A.ok(ui.includes("on the same scale as Tiers ${sym('tiers')}."), 'the GPA note that names Tiers should show the Tiers symbol');
+
+// The test has to be able to see the mistakes it guards against.
+A.ok(wrong('<button id="build" aria-label="Build" title="Build">Build</button>', 'Build'), 'a button with a word and no drawing should fail');
+A.ok(wrong('<button id="build" title="Build"><svg aria-hidden="true"></svg></button>', 'Build'), 'a symbol with no name should fail');
+A.ok(wrong('<button id="build" aria-label="Build"><svg aria-hidden="true"></svg></button>', 'Build'), 'a symbol with no tooltip should fail');
+A.strictEqual(wrong('<button id="build" aria-label="Build" title="Build. Add classes"><svg aria-hidden="true"><path d="M1 1"/></svg></button>', 'Build'), '', 'a named symbol should pass');
+console.log('ok');

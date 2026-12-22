@@ -1,0 +1,11 @@
+{
+  "about": "A fingerprint (SHA-256) of each file in app/vendor. Do not edit by hand. See app/vendor/README.md.",
+  "files": {
+    "archivo-latin-ext.woff2": "ff4f17d21930e36d6d93baba663e624cb767afc3feebf7adaebd82242638de05",
+    "archivo-latin.woff2": "8f704806dbedeaaeca334b11ec348bc3ac3a439d6431544b3afb54f534ee4967",
+    "archivo-vietnamese.woff2": "5a621c5598a31392555104ccdc41a46c3104f1cc22666024a8afb881ca9adaab",
+    "pdf.min.js": "5b5799e6f8c680663207ac5b42ee14eed2a406fa7af48f50c154f0c0b1566946",
+    "pdf.worker.min.js": "feabdf309770ed24bba31a5467836cdc8cf639c705af27d52b585b041bb8527b",
+    "three.min.js": "9274bbcec8d96168626c732b5d31c775aa8cfb7eaa0599bec0c175908a2c1ce2"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "name": "bme-planner",
+  "version": "2.0.0",
+  "private": true,
+  "description": "A 3D four year planner for Georgia Tech BME students",
+  "license": "MIT",
+  "scripts": {
+    "start": "python3 -m http.server 8000 --directory app",
+    "test": "node tests/run.js",
+    "test:paths": "playwright test",
+    "test:all": "node tests/run.js && playwright test",
+    "deploy": "npx --yes cf@1.2.0 deploy ./app",
+    "preview": "npx --yes cf@1.2.0 previews deploy ./app"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1"
+  }
+}

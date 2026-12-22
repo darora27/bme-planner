@@ -1,0 +1,5 @@
+const P=require('../app/plan.js'),O=require('../app/optimize.js'),A=require('assert');let p=P.fresh();p.pick={'Depth Elective 1':'BMED 3201','Humanities 1':'ID 2202','Humanities 2':'ARBC 1501','Breadth Elective 1':'LING 3100'};p.minors=['aiml'];p=P.clean(p);
+const n=P.courses(p).length;let q=P.cover(p,'Breadth Elective 5','BMED 3201');A.equal(P.courses(q).length,n-1);A.deepEqual(P.covered(q).map(x=>[x.by,x.kind,x.hrs]),[['BMED 3201','breadth',3]]);A.deepEqual(P.clean(JSON.parse(JSON.stringify(q))),q);
+q=P.cover(q,'Humanities 2','LING 3100');const a=P.courses(q).find(c=>c.code==='ARBC 1501');A(a&&a.ft,'the replaced class stays but stops counting');A.equal(P.covered(q).length,2);
+const z=P.clean({...q,pick:{...q.pick,'Breadth Elective 1':''}});A(P.courses(z).some(c=>c.id==='Humanities 2'),'the spot comes back when the class is gone');
+const w=P.cover(q,'Social Science 3','');A.equal(P.covered(w).length,3);const r=O.best(w,{likes:'a',minor:'pick',aim:'time',max:16});A.equal(P.covered(r.p).length,3);A(!P.courses(r.p).some(c=>['Breadth Elective 5','Social Science 3'].includes(c.id)));A.deepEqual(P.issues(P.courses(r.p)),{});console.log('count twice tests passed');

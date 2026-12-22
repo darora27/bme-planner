@@ -1,0 +1,7 @@
+const {PROGS}=require('../app/plan.js'),{OPTS}=require('../app/optimize.js'),W=require('../app/week.js'),A=require('assert');const P=PROGS.mbid,O=OPTS.mbid,f=P.fresh();
+A.equal(P.TOTAL,36);A.deepEqual(P.terms(f),[1,2,2.5]);A.deepEqual(P.terms(f).map(t=>P.termName(f,t)),['Fall 2027','Spring 2028','Summer 2028']);const cs=P.courses(f);
+for(const t of [1,2,2.5])A.equal(cs.filter(c=>c.t===t).reduce((a,c)=>a+c.hrs,0),12);A.deepEqual(P.issues(cs),{});A.deepEqual(cs.filter(c=>c.wrong).map(c=>c.code),[]);A.deepEqual(P.clean(JSON.parse(JSON.stringify(f))),f);
+for(const c of cs)for(const t of [1,2,2.5])A.equal(P.verdict(cs,c.id,t).v==='ok',t===c.t,c.id+' '+t+' '+P.verdict(cs,c.id,t).v);
+for(const s of ['F','S','U'])A(W.solve(cs.filter(c=>!c.slot&&c.t==={F:1,S:2,U:2.5}[s]).map(c=>c.code),{},0,s).picks,'week '+s);
+for(const l of ['','b','m','a','d','t','n','h','ab','bm','mt']){const r=O.best(f,{likes:l});A.equal(r.filled,2,l);const z=P.courses(r.p),sp=z.filter(c=>c.t===2).map(c=>c.code);A.equal(new Set(sp).size,4);A(W.solve(sp,{},0,'S').picks);A.deepEqual(z.filter(c=>c.wrong).map(c=>c.code),[]);console.log(l||'none',Object.values(r.p.pick).join(' + '));const r2=O.best(r.p,{likes:'t'});A.equal(r2.filled,2)}
+console.log('clash',O.pool('grad').filter(c=>!O.fitsWeek(f,'Graduate Elective 1',c)).join());A.equal(PROGS.bme.TOTAL,128);console.log('masters tests passed');

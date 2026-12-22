@@ -1,0 +1,39 @@
+BMED 6501|core||How a medical product goes from an idea to the market, and who has a say along the way.
+BMED 6502|core||Time in the hospital with doctors, looking for problems worth solving. Plan on about three extra hours a week for rotations.
+BMED 6503|core||How the device and biologics industries work, from suppliers to sales.
+BMED 6505|core||How companies decide which products to build and keep them on track.
+BMED 6504|core||What a project will cost and whether it is worth the money.
+BMED 6508|core||Your team takes a real medical need and designs a first prototype.
+BMED 6509|core||Same team. Build it, test it, then write the FDA filing and the plan to sell it.
+BMED 6506|core||Presenting, proposals and reports for device companies.
+BMED 6507|core||How a medical device gets cleared by the FDA and approved in Europe.
+MGT 6076|el|b|How to value a company for a merger, a buyout or an IPO. The closest match to private equity.
+MGT 6663|el|b|How companies decide which technologies to develop, protect and sell. Close to strategy consulting.
+MGT 6508|el|b|How companies win and stay ahead. The classic strategy class.
+MGT 6400|el|ab|Using data to set prices. Useful for anyone thinking about drug and device pricing.
+MGT 6326|el|bd|Picking product ideas, testing them and managing a lineup of products.
+MGT 6213|el|ab|Building models that answer business questions.
+MGT 6667|el|b|How startups compete with big companies and work with them.
+MGT 6310|el|ab|The numbers side of market research.
+MGT 6302|el|bh|Why people buy what they buy.
+MGT 6450|el|b|Running projects, mostly in IT. Overlaps some with BMED 6505.
+MGT 6772|el|b|Getting the most out of a company's people, technology and materials.
+MGT 6114|el|bh|Leadership practice through groups, speakers and self assessment.
+MGT 6056|el|b|The business and the technology behind selling online.
+MGT 6352|el|b|A project on a real international business problem.
+MGT 6452|el|ab|Machine learning aimed at business problems, with coding.
+MGT 6513|el|ab|What AI is doing to companies and whole industries.
+CS 6440|el|am|How the US health system uses data, from patient records to public health.
+CS 6750|el|adh|How to design technology people can use, and how to test it.
+CSE 6242|el|a|Working with large data sets and turning them into visuals.
+ID 6107|el|d|Build a smart connected product with sensors.
+ECE 6001|el|bd|Customer discovery, prototypes, business models and raising money.
+BMED 6793|el|m|How disease changes the body, with numbers and models behind it.
+BMED 6775|el|dt|Designing tiny medical devices meant to reach patients.
+BMED 6787|el|nd|The electrical side of the heart and nerves.
+BMED 6794|el|t|Growing replacement tissue, from cells to a finished product.
+BMED 6777|el|t|How the body reacts to implants and how smart materials help.
+BMED 6720|el|t|Blood, air and other flows in the body.
+BMED 7510|el|t|Printing living tissue, and where it is being used.
+PSYC 6060|el|hm|How the mind changes with age, including caregiving and health.
+PUBP 6010|el|h|Ethics in public decisions and in companies.

@@ -1,0 +1,212 @@
+BMED 1000||A quick tour of what biomedical engineers do and the jobs it leads to.
+CHEM 1211K||General chemistry with a lab. Most of the cell, tissue and materials classes build on it.
+MATH 1551||Derivatives and what they are used for. The first step of the math chain.
+MATH 1553||Vectors and matrices, the math behind data and modeling.
+ENGL 1101||College writing and building an argument.
+CS 1301/1371||Learn to code. CS 1371 uses MATLAB for engineers, CS 1301 uses Python.
+PHYS 2211||Motion, forces and energy, with a lab.
+MATH 1552||Integrals and series. A lot of BME opens up once this is done.
+APPH 1040||Fitness, sleep, stress and food, for your own life.
+ENGL 1102||More writing, usually built around one theme your instructor picks.
+BMED 2110||Tracking mass and energy through the body and devices. The first real BME class and it has a reputation for being tough.
+CHEM 1315||One semester of organic chemistry for engineers. Going pre-med? Take CHEM 2311 instead.
+COE 2001||Forces on things that are not moving. You need it for biomechanics.
+MATH 2551||Calculus in three dimensions.
+BMED 2250||Small teams work on a real health problem with no single right answer.
+BMED 3600||How cells sense, signal and respond. It opens up physiology.
+PHYS 2212||Electricity and magnetism, with a lab. You need it for circuits.
+MATH 2552||Equations that describe change over time, like a drug leaving the body.
+BMED 2310||Take apart a real medical device with a team, then redesign it.
+BMED 3100||How organs work and what goes wrong in disease, seen as an engineer.
+ECE 3710||Basic circuits and the electronics inside medical devices.
+BMED 2400||Statistics for real experiments. Most of the data electives ask for it.
+BMED 3310||How fluids, heat and molecules move through the body. One of the heavier classes.
+BMED 3410||Forces and movement in tissues, joints and implants.
+BMED 3610||Grow and test cells in a real lab.
+MSE 2001||Why metals, plastics and ceramics act the way they do, including the ones in implants.
+BMED 3520||Build computer models of living systems.
+BMED 3110||Run experiments on the body and analyze what you measured.
+ECE 3741||Short hands on lab for building and measuring circuits.
+BMED 4602/4723||Your big senior design project. BMED 4723 mixes you with other majors.
+BMED 4000||Build your portfolio and practice telling people what you have done.
+BMED 3201|am|Machine learning taught on health data. A natural start if you like AI.
+BMED 3211|at|Use code to find patterns in DNA and other biological data.
+BMED 3231|nd|How engineers record from the brain and talk back to it.
+BMED 3500|d|How medical sensors pick up a signal and turn it into a number a doctor can use.
+BMED 4477|at|Model how genes and proteins affect each other, using real genomic data.
+BMED 4478|am|AI for hospitals, from messy patient records to a working model.
+BMED 4500|tm|A full lab class on growing tissue, with scaffolds and bioreactors.
+BMED 4603|db|Keep building your capstone device, with more on FDA rules and patents.
+BMED 4739|d|Learn how surgical robots move, then design one.
+BMED 4740|dt|Borrow ideas from nature to solve design problems.
+BMED 4750|im|The physics behind X-ray, CT, MRI and ultrasound.
+BMED 4751|tm|What implants are made of and how the body reacts to them.
+BMED 4752|n|How the nervous system works, from cells up to thinking.
+BMED 4753|na|Reading and changing brain signals to treat disease.
+BMED 4754|st|Simulate stress in bones and tissue from real patient scans.
+BMED 4757|ms|How blood flows through the heart and vessels.
+BMED 4758|st|How living tissue stretches, stiffens and tears.
+BMED 4765|tmb|How a drug goes from an idea to something a patient takes.
+BMED 4775|dt|Design tiny medical devices meant to reach patients.
+BMED 4781|d|How hospital instruments work, such as the ones that read your heart.
+BMED 4782|a|Math tools for understanding complicated biological systems.
+BMED 4783|ai|Teach a computer to clean up and read medical images.
+BMED 4784|nd|The electrical signals of nerves and the heart, and how to record them.
+BMED 4785|it|How modern microscopes let you see inside cells.
+BMED 4786|im|A survey of the big imaging machines and where each one fits.
+BMED 4787|id|Using light to measure and treat the body.
+ECE 2026|ad|How computers handle sound and images. Useful before imaging or signal classes.
+PHIL 3101|ah|Who is responsible when AI gets it wrong. Discussion and writing, no code.
+ECE 4252|a|The core ideas of machine learning, from the electrical engineering side.
+CHBE 4745|a|Data tools for process and chemical problems.
+ME 4710|ad|Machine learning for people who build physical things.
+ME 4451|d|How robot arms move and how you control them.
+ECON 4510|bm|Why US health care costs what it does. Good for consulting or policy.
+HTS 2080|mh|Disease and medicine from the Renaissance to now.
+HTS 3086|mh|Why health depends on where and how people live. Helps with the MCAT's social section.
+HTS 3087|mh|How medicine became the profession it is today.
+HTS 3088|mh|How ideas about race have shaped medicine and research.
+HTS 4086|mh|Small seminar for upperclassmen on health and society.
+LMC 3219|mh|Stories about being sick and caring for the sick.
+LMC 3318|mh|How medicine and medical images shape culture.
+PUBP 3244|th|The science and the arguments behind stem cell rules.
+PUBP 4843|hb|A health policy topic that changes each time.
+NEUR 2000|n|Brain basics for people who are not neuroscience majors. The easiest way in.
+NEUR 3001|n|How single neurons fire and connect.
+NEUR 3002|na|How networks of neurons produce behavior, with some modeling.
+NEUR 3003|nh|What in the brain makes us act the way we do.
+NEUR 3010|n|The tools scientists use to study the brain.
+NEUR 3231|nd|An introduction to engineering for the nervous system.
+NEUR 4100|n|How a brain builds itself before and after birth.
+NEUR 4200|nm|A map of the nervous system and what each part does.
+NEUR 4238|nt|Channels in cells that many drugs target.
+NEUR 4300|n|How memories form and why they fade.
+NEUR 4400|nm|How the brain and hormones control each other.
+NEUR 4740|nh|What brain science means for law, privacy and free will.
+BIOS 1107+L|m|Intro biology with a lab, from molecules to ecosystems. Med schools want it.
+BIOS 1108+L|m|The second half of intro biology, on organs and whole organisms.
+BIOS 2600|mt|How traits are passed down and how genes work.
+BIOS 3380|m|Bacteria and viruses, the good and the bad.
+BIOS 3450|mt|A close look at what goes on inside a cell.
+BIOS 3753|ms|Every major structure in the body. A lot to memorize and very useful for medicine.
+BIOS 3755|ms|How each organ system keeps you alive.
+BIOS 4015|mt|How cancer works and the new tools for finding and treating it.
+BIOS 4100|s|What exercise does to the heart, lungs and muscles.
+BIOS 4200|s|The science of human movement, for sports and rehab.
+BIOS 4238|nt|Channels in cells that many drugs target.
+BIOS 4340|m|The microbes that make people sick and how to stop them.
+BIOS 4440|m|What disease looks like in real tissue.
+BIOS 4464|t|How one cell turns into a whole animal.
+BIOS 4500|tb|Pick a disease and design a treatment for it.
+BIOS 4540|sn|How the brain controls movement.
+BIOS 4545|mt|Why some diseases run in families.
+BIOS 4570|mt|How the immune system fights, and what happens when it attacks you.
+BIOS 4651|mh|Hard choices in medicine and research. Good practice for med school interviews.
+BIOS 4746|t|The chemical signals living things send each other.
+CHEM 1212K|m|The second half of general chemistry, with a lab. Mostly for pre-med.
+CHEM 2311|mt|The first half of full organic chemistry. Also takes the place of CHEM 1315.
+CHEM 2312|mt|The second half of organic chemistry. Med schools want it.
+CHEM 2380|m|The organic chemistry lab med schools ask for.
+CHEM 3511|mt|The chemistry of life in one semester. A big part of the MCAT.
+CHEM 3521|mt|Proteins and enzymes in depth. The first of two biochemistry classes.
+CHEM 3522|mt|How cells make and use energy. The second biochemistry class.
+CHEM 4311|t|Harder organic chemistry for people who liked the first two.
+CHEM 4521|t|The physics behind how biological molecules behave.
+CHEM 4765|tmb|How a drug goes from an idea to something a patient takes.
+PSYC 1101|hmn|How people think and behave. A popular pick, and it covers MCAT psychology.
+PSYC 2103|hm|How people change from birth to old age.
+PSYC 2210|h|Why we act differently around other people.
+PSYC 2230|hm|Mental disorders, what causes them and how they are treated.
+PSYC 2240|h|What makes people different from each other.
+PSYC 2760|hn|How people understand and produce language.
+PSYC 3009|hm|How your mind affects your body's health.
+PSYC 3012|hn|Memory, attention and decisions.
+PSYC 3040|n|How your senses turn the world into signals.
+PSYC 3100|nh|What in the brain keeps people mentally well.
+PSYC 4020|n|The biology behind behavior.
+PSYC 4025|nh|How people learn and what makes it stick.
+PSYC 4090|n|What brain scans tell us about thinking.
+PSYC 4100|nt|How drugs change behavior and why people get addicted.
+PSYC 4740|nh|What brain science means for law, privacy and free will.
+SOC 1101|hm|How society shapes people. Covers MCAT sociology.
+ECON 2105|b|Inflation, jobs and how the whole economy moves.
+ECON 2106|b|How people and companies make choices about money. The most useful econ class for business.
+ECON 2101|b|How economies around the world connect.
+INTA 2040|h|How technology changes power between countries.
+INTA 1110|h|The basics of how countries deal with each other.
+HTS 1081|dh|How engineers have shaped history.
+HTS 2082|h|How new technology changed life in the 1800s and 1900s.
+HTS 2084|ah|How technology and society change each other.
+PUBP 3600|h|Can we keep growing without using up the planet.
+PUBP 3030|hb|How to tell whether a policy actually works. Close to what consultants do.
+ECE 3550|d|How to keep a system stable, like an insulin pump or a drone.
+ME 4452|d|Controlling machines that move.
+ME 2202|ds|Forces on things that are moving. The next step after statics.
+MGT 3000|b|How to read a company's books. Good for consulting and startups.
+MGT 3078|b|Stocks, bonds and how to value a company.
+MGT 3062|b|How companies decide where to put their money.
+MGT 3300|b|How products find their customers.
+MGT 3743|bd|Spot which new technologies could make it.
+MGT 3744|bd|How to run the launch of a new product.
+MGT 4741|b|Project prep for the engineering and business minor.
+MGT 4742|bd|Team project for a real company, with business and engineering students together.
+ISYE 4600|a|Using machine learning on real decisions.
+CEE 3090|a|Data skills using civil and environmental examples.
+LING 3100|ah|Language science put to work, including in AI.
+ECON 4161|ab|Machine learning for economic questions.
+CS 1331|a|Serious programming in Java. The gateway to every CS minor.
+CS 1332|a|How to store and search data fast. The class most coding interviews are based on.
+CS 2050|a|The logic and proofs behind computer science.
+CS 2110|ad|How a computer works, from wires up to code.
+CS 2340|ab|Build an app with a team.
+CS 3510|a|How to design fast algorithms.
+CS 3600|a|The classic ideas of AI, such as search and planning.
+CS 3630|ad|Robots that see and make decisions.
+CS 3750|ad|Design software people can actually use.
+CS 3790|an|How minds work, human and machine.
+CS 4460|a|Turn data into charts people understand.
+CS 4476|ai|Teach computers to understand pictures.
+CS 4510|a|What computers can and cannot solve.
+CS 4540|a|Harder algorithms, for people who liked CS 3510.
+CS 4635|a|AI that reasons more like a person.
+CS 4641|a|The main machine learning class in computing.
+CS 4660|ah|Technology that helps people learn.
+MSE 2021|t|The tools used to look inside materials.
+MSE 3001|t|The energy rules that decide how materials form.
+MSE 3005|ts|Why materials bend, crack and break.
+MSE 3015|td|How materials handle electricity and light.
+MSE 3021|t|Hands on materials lab.
+MSE 4010|t|Why materials corrode and wear out. It matters for implants.
+MSE 4751|tm|What implants are made of and how the body reacts to them.
+MSE 4754|d|Getting electronics to survive in the real world.
+MSE 4793|ts|Mixing materials to make something stronger and lighter.
+POL 1101|h|How the US government works. The usual pick for this requirement.
+HIST 2111|h|US history up to 1877.
+HIST 2112|h|US history since 1877.
+INTA 1200|h|US government next to other countries.
+PUBP 3000|h|The Constitution and how courts read it.
+PHIL 2025|h|How to take a claim apart and see if it holds up.
+PHIL 3050|h|Big questions about politics and fairness.
+PHIL 3109|dh|What engineers owe the people who use what they build.
+PHIL 3127|ah|Ethics for science and technology.
+PHIL 3103|h|Where modern ideas about knowledge came from.
+PHIL 3113|a|Logic, close to how computers reason.
+PHIL 3115|h|What makes something science.
+LMC 2500|h|Watch films and learn how they work.
+LMC 3215|h|Science fiction on screen.
+LMC 3253|h|Animation from the first cartoons to now.
+LMC 3252|h|A deeper look at film and TV.
+LMC 3257|h|Films from around the world.
+LMC 3234|h|Write your own creative work.
+LMC 3226|h|One major writer, in depth.
+LMC 2400|ah|How digital media works and what it does to us.
+LMC 2100|h|How science and culture shape each other.
+LING 2100|h|How language works, in any language.
+ID 2202|dh|How everyday objects got their look. Good if you like product design.
+ID 2242|dh|Design history and why it matters now.
+ARCH 2112|h|Buildings and cities from the past few centuries.
+MUSI 3630|h|The story of jazz and the people who made it.
+ARBC 1501|h|Arab culture, taught in English.
+CHIN 1501|h|Chinese culture, taught in English.
+ML 2500|h|Culture from another part of the world, taught in English.
+MATH 3012|a|Counting problems and graphs. You need it before the theory classes.

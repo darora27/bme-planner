@@ -1,0 +1,6 @@
+const W=require('../app/week.js'),P=require('../app/plan.js'),O=require('../app/optimize.js'),A=require('assert');let ms=0,n=0,cl=[];
+const t=(L,w,k)=>{const a=Date.now(),r=W.solve(L,w,k);ms=Math.max(ms,Date.now()-a);n++;if(r.picks){A.equal(r.picks.length+r.none.length,L.length);for(let i=0;i<r.picks.length;i++)for(let j=i+1;j<r.picks.length;j++)A(!W.hits(r.picks[i].at,r.picks[j].at),'clash');}else cl.push(L.join()+' -> '+r.clash);return r};
+for(const w of [{},{late:true},{friday:true},{early:true}])for(const k of [0,3]){t(['CS 1301/1371','PHYS 2211','MATH 1552','APPH 1040','ENGL 1102'],w,k);t(['BMED 2250','BMED 3600','PHYS 2212','MATH 2552'],w,k);t(['BMED 3310','BMED 3410','BMED 3610','MSE 2001','BMED 3110'],w,k);t(['BMED 3610','BMED 4602/4723','BMED 4000','ECON 4510'],w,k);}
+for(const now of [2,4,6,8])for(const likes of ['','a','m','d','n','b']){const p=P.fresh();p.start=2026-now/2+1;p.now=now;const r=O.best(p,{likes,minor:'pick',aim:'time',max:16});const L=O.nextUp(r.p).map(x=>x.c.code);t(L,{})}
+const r=t(['PHYS 2211'],{});A(r.picks[0].secs.length>=2,'lecture comes with a lab');console.log('week tests passed',n,'slowest ms',ms,cl.length?cl:'');
+console.log(W.solve(['CS 1301/1371','PHYS 2211','MATH 1552','APPH 1040','ENGL 1102'],{late:true}).picks.map(x=>x.code+' '+x.secs.map(s=>s[0]+' '+s[4].map(m=>m.join('/'))).join(' + ')));

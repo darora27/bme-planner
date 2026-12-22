@@ -1,0 +1,33 @@
+# Runs on every change, so a broken prerequisite or a broken screen never reaches students.
+name: tests
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  # The degree rules. Fast, nothing to install.
+  rules:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm test
+
+  # The main things a student does, clicked through in a real browser.
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:paths
+      # When a test fails, keep the screenshots and recordings for a week. They only ever hold made up students.
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: what-went-wrong
+          path: test-results/
+          retention-days: 7
