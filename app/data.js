@@ -1,4 +1,5 @@
-// Course data. Source: BME Four Year Plan and Prerequisite Chart, both updated November 1, 2026.
+// Written by `npm run data` from data/2026/bme.json. To change anything here, change that file and run the command again. Never change this file by hand.
+// Course data. From BME's four year plan (November 2026) and prerequisite chart (April 2, 2026).
 // required: every slot in the 128 hour degree. std = semester in the official plan.
 // before = must be finished first. with = first or in the same semester. A blank title is a slot the student fills in.
 // fam = group of related classes. Each group has its own shape and color in scene.js.
@@ -10,14 +11,14 @@ required: [
   {"code": "MATH 1551", "title": "Differential Calculus", "hrs": 2, "fam": "math", "std": 1, "before": [], "with": [], "note": "Needs SAT Math 660, ACT Math 28 or MATH 1113"},
   {"code": "MATH 1553", "title": "Introduction to Linear Algebra", "hrs": 2, "fam": "math", "std": 1, "before": [], "with": [], "note": "Needs SAT Math 620, ACT Math 26, MATH 1113 or MATH 1552"},
   {"code": "ENGL 1101", "title": "English Composition I", "hrs": 3, "fam": "eng", "std": 1, "before": [], "with": [], "note": ""},
-  {"code": "Poli Sci/US Hist", "title": "", "hrs": 3, "fam": "soc", "std": 1, "before": [], "with": [], "note": "HIST 2111, HIST 2112, POL 1101, PUBP 3000 or INTA 1200"},
-  {"code": "CS 1301/1371", "title": "Intro to Computing / Computing for Engineers", "hrs": 3, "fam": "comp", "std": 2, "before": [], "with": [], "note": "Take one: CS 1301 or CS 1371"},
+  {"code": "Poli Sci/US Hist", "title": "", "hrs": 3, "fam": "soc", "std": 1, "before": [], "with": [], "note": ""},
+  {"code": "CS 1301/1371", "title": "Intro to Computing / Computing for Engineers", "hrs": 3, "fam": "comp", "std": 2, "before": [], "with": [], "note": "Take only one."},
   {"code": "PHYS 2211", "title": "Intro to Physics I", "hrs": 4, "fam": "phys", "std": 2, "before": [], "with": ["MATH 1552"], "note": ""},
   {"code": "MATH 1552", "title": "Integral Calculus", "hrs": 4, "fam": "math", "std": 2, "before": ["MATH 1551"], "with": [], "note": ""},
   {"code": "APPH 1040", "title": "Foundations of Health", "hrs": 2, "fam": "well", "std": 2, "before": [], "with": [], "note": ""},
   {"code": "ENGL 1102", "title": "English Composition II", "hrs": 3, "fam": "eng", "std": 2, "before": ["ENGL 1101"], "with": [], "note": ""},
   {"code": "BMED 2110", "title": "Conservation Principles in BME", "hrs": 3, "fam": "tech", "std": 3, "before": ["CHEM 1211K", "MATH 1552"], "with": ["BMED 1000"], "note": ""},
-  {"code": "CHEM 1315", "title": "Survey of Organic Chemistry", "hrs": 3, "fam": "chem", "std": 3, "before": ["CHEM 1211K"], "with": [], "note": "CHEM 2311/2312 path if pre-health"},
+  {"code": "CHEM 1315", "title": "Survey of Organic Chemistry", "hrs": 3, "fam": "chem", "std": 3, "before": ["CHEM 1211K"], "with": [], "note": ""},
   {"code": "COE 2001", "title": "Statics", "hrs": 2, "fam": "phys", "std": 3, "before": ["MATH 1552", "PHYS 2211"], "with": [], "note": ""},
   {"code": "MATH 2551", "title": "Multivariable Calculus", "hrs": 4, "fam": "math", "std": 3, "before": ["MATH 1552", "MATH 1553"], "with": [], "note": ""},
   {"code": "Social Science 1", "title": "", "hrs": 3, "fam": "soc", "std": 3, "before": [], "with": [], "note": ""},
@@ -27,13 +28,13 @@ required: [
   {"code": "MATH 2552", "title": "Differential Equations", "hrs": 4, "fam": "math", "std": 4, "before": ["MATH 1552", "MATH 1553"], "with": [], "note": ""},
   {"code": "Humanities 1", "title": "", "hrs": 3, "fam": "hum", "std": 4, "before": [], "with": [], "note": ""},
   {"code": "BMED 2310", "title": "Intro to BME Design", "hrs": 3, "fam": "design", "std": 5, "before": ["BMED 2110", "BMED 2250", "PHYS 2211"], "with": [], "note": ""},
-  {"code": "BMED 3100", "title": "Systems Physiology", "hrs": 3, "fam": "body", "std": 5, "before": ["BMED 3600"], "with": [], "note": ""},
+  {"code": "BMED 3100", "title": "Systems Physiology", "hrs": 3, "fam": "body", "std": 6, "before": ["BMED 3600"], "with": [], "note": ""},
   {"code": "ECE 3710", "title": "Circuits & Electronics", "hrs": 2, "fam": "circ", "std": 5, "before": [], "with": ["PHYS 2212"], "note": ""},
   {"code": "BMED 2400", "title": "Intro to Bioengineering Statistics", "hrs": 3, "fam": "comp", "std": 5, "before": ["MATH 1552", "CS 1301/1371"], "with": [], "note": "ISYE 3770 or CEE 3770 also counts"},
   {"code": "Social Science 2", "title": "", "hrs": 3, "fam": "soc", "std": 5, "before": [], "with": [], "note": ""},
   {"code": "Breadth Elective 1", "title": "", "hrs": 3, "fam": "breadth", "std": 5, "before": [], "with": [], "note": ""},
   {"code": "BMED 3310", "title": "Biotransport", "hrs": 3, "fam": "tech", "std": 6, "before": ["BMED 2110", "MATH 2551", "MATH 2552", "PHYS 2211"], "with": [], "note": ""},
-  {"code": "BMED 3410", "title": "Systems Biomechanics", "hrs": 3, "fam": "tech", "std": 6, "before": ["MATH 2551", "COE 2001"], "with": [], "note": ""},
+  {"code": "BMED 3410", "title": "Intro to Biomechanics", "hrs": 3, "fam": "tech", "std": 5, "before": ["MATH 2551", "COE 2001"], "with": [], "note": ""},
   {"code": "BMED 3610", "title": "Quantitative Engineering Physiology Lab II", "hrs": 2, "fam": "body", "std": 6, "before": ["BMED 2400"], "with": ["BMED 3600"], "note": ""},
   {"code": "MSE 2001", "title": "Principles & Applications of Engineering Materials", "hrs": 3, "fam": "chem", "std": 6, "before": ["CHEM 1211K"], "with": [], "note": ""},
   {"code": "Humanities 2", "title": "", "hrs": 3, "fam": "hum", "std": 6, "before": [], "with": [], "note": ""},
@@ -58,7 +59,7 @@ depth: [
   {"code": "BMED 3500", "title": "Sensors & Instrumentation", "before": ["ECE 3710"], "with": [], "note": ""},
   {"code": "BMED 4478", "title": "Biomed-AI and Health Informatics", "before": ["MATH 1553", "BMED 2400", "CS 1301/1371"], "with": [], "note": ""},
   {"code": "BMED 4500", "title": "Cell & Tissue Engineering Lab", "before": [], "with": ["BMED 3610"], "note": ""},
-  {"code": "BMED 4603", "title": "Advanced Biomedical Engineering Design", "before": ["BMED 4602/4723"], "with": [], "note": "Chart lists BMED 4602"},
+  {"code": "BMED 4603", "title": "Advanced Biomedical Engineering Design", "before": ["BMED 4602/4723"], "with": [], "note": ""},
   {"code": "BMED 4739", "title": "Medical Robotics", "before": ["BMED 3410", "BMED 3110"], "with": [], "note": ""},
   {"code": "BMED 4740", "title": "Bio-Inspired Design", "before": ["BMED 3100"], "with": [], "note": ""},
   {"code": "BMED 4750", "title": "Diagnostic Imaging Physics", "before": ["BMED 3110"], "with": [], "note": ""},
@@ -66,7 +67,7 @@ depth: [
   {"code": "BMED 4753", "title": "Frontiers in Neuroengineering", "before": ["BMED 2400", "CS 1301/1371"], "with": [], "note": ""},
   {"code": "BMED 4757", "title": "Biofluid Mechanics", "before": ["BMED 3310"], "with": [], "note": ""},
   {"code": "BMED 4758", "title": "Biosolid Mechanics", "before": ["BMED 3410"], "with": [], "note": ""},
-  {"code": "BMED 4765", "title": "Drug Design, Development & Delivery", "before": ["CHEM 3511"], "with": [], "note": "CHEM 3511 or CHEM 3521"},
+  {"code": "BMED 4765", "title": "Drug Design, Development & Delivery", "before": ["CHEM 3511"], "with": [], "note": "CHEM 3511 or CHEM 3521. The registrar's Spring 2027 listing also asks for BMED 4000."},
   {"code": "BMED 4781", "title": "Biomedical Instrumentation", "before": ["ECE 3710"], "with": [], "note": ""},
   {"code": "BMED 4782", "title": "Biosystems Analysis", "before": ["BMED 3520"], "with": [], "note": ""},
   {"code": "BMED 4783", "title": "Intro to Medical Image Processing", "before": ["BMED 2400"], "with": [], "note": ""},

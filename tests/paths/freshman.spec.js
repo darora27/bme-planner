@@ -4,8 +4,8 @@ const { test, expect, openApp, header, problems, classesIn, hoursBySemester, pla
 // Go from the welcome prompt to the "What do you already have credit for?" sheet.
 async function startAsFreshman(page) {
   await openApp(page);
+  // Changed on purpose on December 24, 2026, with the cut list (6): there was a box in between, "How do you want to start?", with "I am starting as a freshman" on it. "I am new to Tech" opens the credit sheet straight away now.
   await page.locator('#tour').getByRole('button', { name: 'I am new' }).click();
-  await page.getByRole('button', { name: 'I am starting as a freshman' }).click();
   await expect(page.getByRole('heading', { name: 'What do you already have credit for?' })).toBeVisible();
 }
 
@@ -47,11 +47,14 @@ test('Build it for me makes a full four year plan that works', async ({ page }) 
   const total = await degreeHours(page);
 
   await page.getByRole('button', { name: 'Build it for me' }).click();
-  await expect(page.getByRole('heading', { name: 'Fill in the rest of my plan' })).toBeVisible();
-  await page.getByRole('button', { name: 'Build my plan' }).click();
+  // Changed on purpose on December 26, 2026: three questions came first, under "Fill in the rest of my plan". Optimize asks nothing now, so the plan is built at once,
+  // and Build opens, where pre-med, a minor and what sounds interesting are.
+  await expect(page.getByRole('heading', { name: 'Fill in the rest of my plan' })).toHaveCount(0);
+  await expect(page.locator('#side h2')).toHaveText('Build your schedule');
+  await expect(page.locator('#side .bmn span')).toHaveText('Minors and pre-medNone yet');
 
-  // It says when the student would finish, and offers a way back.
-  await expect(page.locator('#toast')).toContainText('You would finish in');
+  // It says when the plan ends, and offers a way back. The words changed on purpose on December 23, 2026 (audit, Part 1 item 4).
+  await expect(page.locator('#toast')).toContainText('This plan ends in');
   await expect(page.locator('#toast').getByRole('button', { name: 'Undo' })).toBeVisible();
 
   await expect(header(page).status).toHaveText('Prereqs all set');

@@ -29,10 +29,10 @@ module.exports = defineConfig({
       args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--enable-webgl', '--ignore-gpu-blocklist'],
     },
   },
-  webServer: {
-    command: 'node tests/paths/serve.js',
-    url: `http://127.0.0.1:${PORT}`,
-    reuseExistingServer: !process.env.CI,
-    env: { PORT: String(PORT) },
-  },
+  // Two copies of the same small server. The first hands out the kept copy of the three record files (tests/kept.js says why), and every test
+  // but one uses it. The second, one port up, hands out today's files, for tests/paths/live.spec.js.
+  webServer: [
+    { command: 'node tests/paths/serve.js', url: `http://127.0.0.1:${PORT}`, reuseExistingServer: !process.env.CI, env: { PORT: String(PORT), BME_KEPT: require('path').join(__dirname, 'tests', 'kept') } },
+    { command: `node tests/paths/serve.js ${PORT + 1}`, url: `http://127.0.0.1:${PORT + 1}`, reuseExistingServer: !process.env.CI },
+  ],
 });

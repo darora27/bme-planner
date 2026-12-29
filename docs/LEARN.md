@@ -16,12 +16,12 @@ You asked how the back end works and how to make this something that bends and n
 ## Why software breaks, and the fix for each
 | What goes wrong | What sturdy apps do | In your app |
 |---|---|---|
-| A change breaks something else | **Tests**, small programs that check the rules | 19 sets, run with `npm test`, and 85 browser tests, run with `npm run test:paths` |
+| A change breaks something else | **Tests**, small programs that check the rules | 34 sets, run with `npm test`, and 361 browser tests, run with `npm run test:paths` |
 | Nobody remembers what changed | **Git**, which keeps every version and who changed what | Next step, the commands are in `docs/DEPLOY.md` |
 | A broken version reaches people | **CI**, where tests run by themselves and block bad changes | File is ready, starts when it is on GitHub. Cloudflare also refuses to publish when a rule test fails |
 | Someone else's server changes or goes down | **Vendoring**, keeping your own copy of the files you depend on | Done. three.js, pdf.js and the font are in `app/vendor` |
 | Code on the page misbehaves | **A content security policy**, rules the browser itself enforces | Done, in `app/_headers`. The page cannot contact any other site |
-| Bad data sneaks in | **Validation**, where data is checked before it is trusted | `Plan.clean()` does it for saved plans. `tests/test-catalog.js` is a first check on the catalog |
+| Bad data sneaks in | **Validation**, where data is checked before it is trusted | `Plan.clean()` does it for saved plans. `npm run data` checks a record before it writes anything, and `tests/test-catalog.js` holds the catalog against a recorded copy |
 | The server goes down | **Degrade gracefully**, so the main thing still works | The planner never needs a server |
 | It breaks and you never hear | **Monitoring**, where errors get reported to you | Missing |
 | The only person who knows it graduates | **Docs and shared ownership** | These files, then a second owner |
@@ -37,7 +37,7 @@ Three kinds, and only the last is hard for you.
 ## Learn it in this order
 Do each one on this project. About two hours a week gets you through in a couple of months.
 1. **Git and GitHub.** Put the project up. Change one word, commit, push, undo it. *You get it when* you can explain a pull request.
-2. **Break a test on purpose.** Open `app/data.js`, change a prerequisite, run `npm test`, read the complaint, put it back.
+2. **Break a test on purpose.** Open `data/2026/bme.json`, change a prerequisite, run `npm run data` and then `npm test`, read the complaint, put it back and run `npm run data` again.
 3. **Browser dev tools.** Press F12 in your app. Find your saved plan under Application, then Local Storage. Watch Network while the page loads.
 4. **Read one small file closely.** `app/gpa.js` is short. Ask Claude to walk you through it line by line until you could change the rounding yourself.
 5. **Put it online.** Follow `docs/DEPLOY.md`. *You get it when* you can say what happens between `git push` and a student seeing the change.

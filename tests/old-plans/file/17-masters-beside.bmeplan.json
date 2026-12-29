@@ -1,0 +1,59 @@
+{
+ "app": "bme-planner",
+ "version": 1,
+ "saved": "2026-12-23",
+ "name": "Innovation masters",
+ "plan": {
+  "rules": {},
+  "work": [],
+  "sem": {
+   "BMED 6501": 1,
+   "BMED 6502": 1,
+   "BMED 6503": 1,
+   "BMED 6505": 1,
+   "BMED 6504": 2,
+   "BMED 6508": 2,
+   "Graduate Elective 1": 2,
+   "Graduate Elective 2": 2,
+   "BMED 6509": 2.5,
+   "BMED 6506": 2.5,
+   "BMED 6507": 2.5
+  },
+  "pick": {
+   "Graduate Elective 2": "MGT 6076",
+   "Graduate Elective 1": "MGT 6663"
+  },
+  "extra": [],
+  "minors": [],
+  "tags": {},
+  "prog": "mbid",
+  "start": 2027,
+  "now": 1,
+  "end": 2,
+  "first": "F",
+  "pre": false,
+  "live": false,
+  "free": false,
+  "back": {},
+  "custom": {},
+  "hist": [],
+  "out": {},
+  "real": {},
+  "dup": {},
+  "sug": {
+   "Graduate Elective 2": "It runs often and fits your plan.",
+   "Graduate Elective 1": "It runs often and fits your plan."
+  },
+  "row": null,
+  "pref": {
+   "likes": "",
+   "minor": "none",
+   "aim": "time",
+   "max": 15,
+   "med": false
+  },
+  "cred": null,
+  "grades": {},
+  "base": null
+ }
+}

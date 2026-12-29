@@ -19,7 +19,9 @@ def secs(d,c):
     if not x: return out
     for k,s in x[1].items():
         camp=d['caches']['campuses'][s[4]]
-        if 'Atlanta' not in camp: continue
+        # An online summer section counts too, when any student can pick it. Q sections are the online program or high school students. Freshman summer session and study abroad stay out.
+        tags=[d['caches']['attributes'][i] for i in (s[5] or [])]
+        if 'Atlanta' not in camp and (k.startswith('Q') or 'Summer Online Course' not in tags): continue
         out.append((k,s))
     paid=[q for q in out if q[1][2]]
     timed=lambda q:any(x[1] for x in q[1][1])
@@ -51,6 +53,9 @@ for c in sorted(want):
     # lecture rows with a real meeting time first
     sec.sort(key=lambda r:(not r[2],r[0])); x=next(D[t]['courses'][a] for t in reversed(on) for a in al if a in D[t]['courses'])
     o={'t':nice(x[0]),'h':hrs(al) or max(q[2] for t in on[-1:] for a in al for _,q in secs(D[t],a)),'f':len(f),'s':len(s),'u':len(u),'n':sec[:6],'m':len(sec),'l':on[-1]}
+    # summers that had no section on campus, only online ones
+    uo=sum(not any('Atlanta' in D[t]['caches']['campuses'][q[4]] for a in al for q in D[t]['courses'].get(a,[0,{}])[1].values()) for t in u)
+    if uo: o['uo']=uo
     a=al[0]; G=[g[a],g[al[-1]]]; tot=sum(z[1] for z in (G if len(al)>1 else G[:1])); 
     if tot>=60: o['g']=round(sum(z[0] for z in (G if len(al)>1 else G[:1]))/tot,2)
     out[c]=o
@@ -77,13 +82,16 @@ for c,o in out.items():
             z=tree(D[t]['courses'][a][2]); 
             if z: o['q']=z
             break
-js='// Made by gt.py. Public Georgia Tech class schedules, Spring 2023 to Spring 2027, saved by GT Scheduler on '+D[last]['updatedAt'][:10]+'.\n// t title, h hours, f s u = how many of the last falls, springs and summers it ran, n = Spring 2027 sections [section, crn, days, time, teacher, topic], m = how many sections, g = average grade 2014 to 2017, q = official prerequisites.\n'
+js='// Made by gt.py. Public Georgia Tech class schedules, Spring 2023 to Spring 2027, saved by GT Scheduler on '+D[last]['updatedAt'][:10]+'.\n// t title, h hours, f s u = how many of the last falls, springs and summers it ran, uo = how many of those summers were online only, n = Spring 2027 sections [section, crn, days, time, teacher, topic], m = how many sections, g = average grade 2014 to 2017, q = official prerequisites.\n'
 js+='var BME_LIST = '+json.dumps({'term':last,'saved':D[last]['updatedAt'][:10],'falls':nF,'springs':nS,'c':out},separators=(',',':'),ensure_ascii=False)+";\nif (typeof module !== 'undefined') module.exports = BME_LIST;\n"
 open('app/listings.js','w').write(js); print(len(out),len(js),T); print('never',rep)
 json.dump({c:[D[t]['courses'][c][2] for t in reversed(T) if c in D[t]['courses']][:1] for c in want},open('gt/pre.json','w'))
 # Every Atlanta section of the newest term, for building a week. [id, crn, credit, kind, [[days, start, end]...], teacher, topic?]. Times are minutes after midnight.
 W={}; d=D[last]; need=sorted({a for c in out for a in alias.get(c,[c])}|{'BIOS 1107L','BIOS 1108L'})
 mins=lambda s:int(s[:2])*60+int(s[2:])
+# The class card names a section with no hours by the first letter of its schedule type (SIDE in app/ui.js). This stops when a letter could mean something else,
+# so the card never calls a seminar a lab. A new kind needs words there and a line here.
+SIDE={'S':{'Studio*','Supervised Laboratory*'},'M':{'Mixed Laboratory*'},'U':{'Unsupervised Laboratory*'},'L':{'Lecture*'},'B':{'Breakout*'},'R':{'Recitation*'},'C':{'Common Exam*'},'D':{'Directed Study*'}}
 for a in need:
     x=d['courses'].get(a)
     if not x: continue
@@ -95,7 +103,9 @@ for a in need:
             m=re.match(r'(\d{4}) - (\d{4})',d['caches']['periods'][q[0]])
             if q[1] and m and [q[1],mins(m[1]),mins(m[2])] not in mt: mt.append([q[1],mins(m[1]),mins(m[2])])
             if not who and q[4]: who=nice(([n for n in q[4] if n.endswith('(P)')] or q[4])[0].replace('(P)',''))
-        r=[k,s[0],s[2],d['caches']['scheduleTypes'][s[3]][0] if s[3]>=0 else 'L',mt,who]
+        ty=d['caches']['scheduleTypes'][s[3]] if s[3]>=0 else 'Lecture*'
+        if not s[2]: assert ty in SIDE.get(ty[0],()), f'{a} {k} has no hours and is a "{ty}". The class card has no words for that yet: see SIDE in app/ui.js.'
+        r=[k,s[0],s[2],ty[0],mt,who]
         if re.search(r' \d[89]\d\d$',a): r.append(nice(s[7] or ''))
         rows.append(r)
     if rows: W[a]=rows

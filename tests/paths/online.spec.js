@@ -18,8 +18,10 @@ test('everything the page needs comes from the planner itself, even when a PDF i
 
   // The PDF reader is only fetched when a student opens a PDF, and it comes from here too.
   expect(asked.some(u => u.includes('pdf')), 'no PDF reader until it is needed').toBe(false);
+  // "I already go to Tech" opens a small screen with two ways in, and the first one opens the file picker.
+  await page.locator('#tour').getByRole('button', { name: 'I already go to Tech' }).click();
   const picker = page.waitForEvent('filechooser');
-  await page.locator('#tour').getByRole('button', { name: 'Upload' }).click();
+  await page.locator('#tour').getByRole('button', { name: 'Upload my transcript' }).click();
   await (await picker).setFiles({ name: 'made-up-transcript.pdf', mimeType: 'application/pdf', buffer: pdf(SOPHOMORE) });
   await expect(page.getByRole('heading', { name: 'Check what I read' })).toBeVisible();
   expect(asked).toContain(baseURL + '/vendor/pdf.min.js');

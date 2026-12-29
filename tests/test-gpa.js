@@ -1,3 +1,4 @@
+require('./kept.js'); // the program is tested on the kept copy of the records, not on today's. tests/kept.js says why.
 const {PROGS}=require('../app/plan.js'),P=PROGS.bme,G=require('../app/gpa.js'),T=require('../app/transcript.js'),A=require('assert');
 A.equal(G.cut(28,8),3.5);A.equal(G.cut(2,3),.66);A.equal(G.cut(11.97,3),3.99);A.equal(G.cut(0,0),null);A.equal(G.cut(3.8*66,66),3.8);
 let p=P.fresh();p.now=2;p.grades={'MATH 1551':{c:'MATH 1551',p:[['A',2]]},'CHEM 1211K':{c:'CHEM 1211K',p:[['C',4]]},'PHYS 2211':{c:'PHYS 2211',p:[['B',4]]},'Social Science 1':{c:'PSYC 1101',p:[['A',3]]},bad:{c:'X',p:[['Z',3]]},'MATH 1553':{c:'MATH 1553',p:'A'}};p=P.clean(p);A.deepEqual(Object.keys(p.grades).sort(),['CHEM 1211K','MATH 1551','PHYS 2211','Social Science 1']);A.deepEqual(P.clean(JSON.parse(JSON.stringify(p))),p);

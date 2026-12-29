@@ -9,6 +9,9 @@
 // The 3D library, the font and the PDF reader are files in app/vendor, so the page needs no other site at all.
 // The test server (serve.js) also sends the headers in app/_headers, which tell the browser to block the page
 // from contacting other sites. If the app ever breaks one of those rules, Chrome reports it and number 3 fails the test.
+// The page under test is handed the kept copy of the three record files (playwright.config.js). A test that also loads the planner here, to
+// work out what the page should show, has to get the same three, so they are swapped in for this side too. tests/kept.js says why.
+require('../kept.js');
 const base = require('@playwright/test');
 
 const SAVE_KEY = 'bme3d-v2'; // where ui.js keeps plans in the browser
@@ -17,6 +20,9 @@ const SAVE_KEY = 'bme3d-v2'; // where ui.js keeps plans in the browser
 const NOISE = [/GPU stall due to ReadPixels/, /GL Driver Message/, /Automatic fallback to software WebGL/];
 
 const test = base.test.extend({
+  // A plan nobody has touched starts in the fall of the current year, and a transcript is read against today's date. So every test runs on the same day,
+  // December 23, 2026, the day these tests were written for. Only the date is fixed. Timers and animation run as usual. A test that needs another day sets it itself.
+  today: [async ({ page }, use) => { await page.clock.setFixedTime(new Date('2026-12-23T12:00:00-05:00')); await use(); }, { auto: true }],
   guard: [async ({ context, baseURL }, use) => {
     const outside = [], sent = [], errors = [], allowed = [];
 

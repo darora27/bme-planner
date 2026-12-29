@@ -1,0 +1,332 @@
+{
+ "app": "bme-planner",
+ "version": 1,
+ "saved": "2026-12-23",
+ "name": "My plan",
+ "plan": {
+  "rules": {},
+  "work": [],
+  "sem": {
+   "BMED 1000": 1,
+   "CHEM 1211K": 1,
+   "MATH 1551": 0,
+   "MATH 1553": 1,
+   "ENGL 1101": 0,
+   "Poli Sci/US Hist": 0,
+   "CS 1301/1371": 1,
+   "PHYS 2211": 2,
+   "MATH 1552": 1,
+   "APPH 1040": 6,
+   "ENGL 1102": 2,
+   "BMED 2110": 3,
+   "CHEM 1315": 2,
+   "COE 2001": 3,
+   "MATH 2551": 2,
+   "Social Science 1": 6,
+   "BMED 2250": 3,
+   "BMED 3600": 4,
+   "PHYS 2212": 2.5,
+   "MATH 2552": 3,
+   "Humanities 1": 3,
+   "BMED 2310": 4,
+   "BMED 3100": 5,
+   "ECE 3710": 4,
+   "BMED 2400": 4,
+   "Social Science 2": 6,
+   "Breadth Elective 1": 6,
+   "BMED 3310": 5,
+   "BMED 3410": 4,
+   "BMED 3610": 5,
+   "MSE 2001": 5,
+   "Humanities 2": 6,
+   "Breadth Elective 2": 7,
+   "BMED 3520": 7,
+   "BMED 3110": 6,
+   "ECE 3741": 7,
+   "Depth Elective 1": 7,
+   "Breadth Elective 3": 7,
+   "Breadth Elective 4": 7,
+   "BMED 4602/4723": 8,
+   "BMED 4000": 8,
+   "Depth Elective 2": 8,
+   "Depth Elective 3": 8,
+   "Breadth Elective 5": 8,
+   "Social Science 3": 8
+  },
+  "pick": {
+   "Poli Sci/US Hist": "HIST 2111",
+   "Humanities 1": "ARBC 1501",
+   "Breadth Elective 1": "PHIL 3101",
+   "Depth Elective 1": "BMED 3201",
+   "Depth Elective 2": "BMED 4478",
+   "Depth Elective 3": "ECE 2026",
+   "Breadth Elective 5": "LING 3100",
+   "Breadth Elective 2": "CS 4660",
+   "Breadth Elective 3": "LMC 3318",
+   "Breadth Elective 4": "MGT 3078",
+   "Social Science 3": "SOC 1101",
+   "Social Science 1": "INTA 2040",
+   "Social Science 2": "PSYC 1101",
+   "Humanities 2": "MUSI 3630"
+  },
+  "extra": [],
+  "minors": [
+   "aiml"
+  ],
+  "tags": {},
+  "prog": "bme",
+  "start": 2024,
+  "now": 5,
+  "end": 8,
+  "first": "F",
+  "pre": false,
+  "live": true,
+  "free": false,
+  "back": {},
+  "custom": {
+   "HIST 2111": {
+    "title": "Some Title",
+    "hrs": 3
+   },
+   "ARBC 1501": {
+    "title": "Some Title",
+    "hrs": 3
+   }
+  },
+  "hist": [],
+  "out": {},
+  "real": {
+   "BMED 1000": 1,
+   "CHEM 1211K": 1,
+   "MATH 1553": 1,
+   "CS 1301/1371": 1,
+   "PHYS 2211": 2,
+   "MATH 1552": 1,
+   "ENGL 1102": 2,
+   "BMED 2110": 3,
+   "CHEM 1315": 2,
+   "COE 2001": 3,
+   "MATH 2551": 2,
+   "BMED 2250": 3,
+   "BMED 3600": 4,
+   "PHYS 2212": 2.5,
+   "MATH 2552": 3,
+   "Humanities 1": 3,
+   "BMED 2310": 4,
+   "BMED 3100": 5,
+   "ECE 3710": 4,
+   "BMED 2400": 4,
+   "BMED 3310": 5,
+   "BMED 3410": 4,
+   "BMED 3610": 5,
+   "MSE 2001": 5
+  },
+  "dup": {},
+  "sug": {
+   "Breadth Elective 1": "It counts toward the minor.",
+   "Depth Elective 1": "It counts toward the minor.",
+   "Depth Elective 2": "It counts toward the minor.",
+   "Depth Elective 3": "It counts toward the minor.",
+   "Breadth Elective 5": "It runs often and fits your plan.",
+   "Breadth Elective 2": "It runs often and fits your plan.",
+   "Breadth Elective 3": "It runs often and fits your plan.",
+   "Breadth Elective 4": "It runs often and fits your plan.",
+   "Social Science 3": "It runs often and fits your plan.",
+   "Social Science 1": "It runs often and fits your plan.",
+   "Social Science 2": "It runs often and fits your plan.",
+   "Humanities 2": "It runs often and fits your plan."
+  },
+  "row": null,
+  "pref": {
+   "likes": "",
+   "minor": "pick",
+   "aim": "time",
+   "max": 16,
+   "med": false
+  },
+  "cred": null,
+  "grades": {
+   "CHEM 1211K": {
+    "c": "CHEM 1211K",
+    "p": [
+     [
+      "A",
+      4
+     ]
+    ]
+   },
+   "MATH 1552": {
+    "c": "MATH 1552",
+    "p": [
+     [
+      "B",
+      4
+     ]
+    ]
+   },
+   "MATH 1553": {
+    "c": "MATH 1553",
+    "p": [
+     [
+      "A",
+      2
+     ]
+    ]
+   },
+   "CS 1301/1371": {
+    "c": "CS 1301/1371",
+    "p": [
+     [
+      "A",
+      3
+     ]
+    ]
+   },
+   "BMED 1000": {
+    "c": "BMED 1000",
+    "p": [
+     [
+      "A",
+      1
+     ]
+    ]
+   },
+   "CHEM 1315": {
+    "c": "CHEM 1315",
+    "p": [
+     [
+      "B",
+      3
+     ]
+    ]
+   },
+   "PHYS 2211": {
+    "c": "PHYS 2211",
+    "p": [
+     [
+      "B",
+      4
+     ]
+    ]
+   },
+   "MATH 2551": {
+    "c": "MATH 2551",
+    "p": [
+     [
+      "C",
+      4
+     ]
+    ]
+   },
+   "ENGL 1102": {
+    "c": "ENGL 1102",
+    "p": [
+     [
+      "A",
+      3
+     ]
+    ]
+   },
+   "PHYS 2212": {
+    "c": "PHYS 2212",
+    "p": [
+     [
+      "B",
+      4
+     ]
+    ]
+   },
+   "BMED 2110": {
+    "c": "BMED 2110",
+    "p": [
+     [
+      "B",
+      3
+     ]
+    ]
+   },
+   "BMED 2250": {
+    "c": "BMED 2250",
+    "p": [
+     [
+      "A",
+      3
+     ]
+    ]
+   },
+   "COE 2001": {
+    "c": "COE 2001",
+    "p": [
+     [
+      "A",
+      2
+     ]
+    ]
+   },
+   "MATH 2552": {
+    "c": "MATH 2552",
+    "p": [
+     [
+      "B",
+      4
+     ]
+    ]
+   },
+   "Humanities 1": {
+    "c": "ARBC 1501",
+    "p": [
+     [
+      "A",
+      3
+     ]
+    ]
+   },
+   "BMED 2310": {
+    "c": "BMED 2310",
+    "p": [
+     [
+      "A",
+      3
+     ]
+    ]
+   },
+   "BMED 2400": {
+    "c": "BMED 2400",
+    "p": [
+     [
+      "A",
+      3
+     ]
+    ]
+   },
+   "BMED 3600": {
+    "c": "BMED 3600",
+    "p": [
+     [
+      "B",
+      3
+     ]
+    ]
+   },
+   "ECE 3710": {
+    "c": "ECE 3710",
+    "p": [
+     [
+      "B",
+      2
+     ]
+    ]
+   },
+   "BMED 3410": {
+    "c": "BMED 3410",
+    "p": [
+     [
+      "B",
+      3
+     ]
+    ]
+   }
+  },
+  "base": null
+ }
+}

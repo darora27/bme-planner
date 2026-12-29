@@ -98,12 +98,14 @@ test('lines wait for the mouse to rest on a class, so moving across classes show
 // How a line ends. The owner, December 22, 2026: "when the tiers are on the arrows can be there but when the tiers are off and the green yellow
 // or red bar is there there should not be arrows because those block you from seeing the bar".
 // So with Tiers off a line ends blunt, just short of the tier bar of the class it runs to. With Tiers on it ends in an arrowhead at the edge of the class.
+// December 24, 2026, the owner again: "for tiered i no longer want arrows for the lines i just want it to be how the lines are with no tiers. like exactly the same".
+// So the two tests below, which used to expect an arrowhead with Tiers on, now expect the same blunt line with Tiers on and off, point for point.
 // And the arrowhead is always a whole arrow. The day before, "the arrow part of the line still flickers and glitches": it flashed between an arrow and
 // a thin point, because the shader's question about where the head begins hung on rounding. tests/test-arrow.js has the arithmetic.
 // scene.ends() says how every line on screen ends, and works out in the 32 bit numbers the graphics chip uses what the shader will decide.
 // One more thing from the same day. A class lifts off its panel when the mouse is on it or it is picked, and "the arrow has to go to where the course box is
 // once it is elevated off the panel. it cannot go to just where the coursebox is supposed to be on the panel". So both ends of a line ride up with their class.
-test('with Tiers off no line has an arrowhead and each stops short of the tier bar, with Tiers on each ends in a whole arrow', async ({ page }) => {
+test('no line has an arrowhead with Tiers off or on, each stops where the tier bar sits, and pressing Tiers moves no line', async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem('bme3d-tour', '1')); // no welcome card in the way
   await openApp(page);
   await page.evaluate(() => { window.__t.scene.open(1); window.__t.scene.settle(); window.requestAnimationFrame = () => 0; });
@@ -117,8 +119,10 @@ test('with Tiers off no line has an arrowhead and each stops short of the tier b
   const sound = e => !(e.wide && e.before && e.tip) && 'the end piece hangs on rounding' || !(Math.abs(e.z) < .05) && 'it does not end at the height of the class it runs to' || !(Math.abs(e.z0) < .05) && 'it does not start at the height of the class it leaves' || !(Math.abs(e.x0) > .94 && Math.abs(e.x0) < 1) && 'it does not start at the edge of the class it leaves';
   // Tiers off. Blunt, and short of the bar. The bar's outer edge is 1.143 from the middle of the class. A line coming in where there is no bar ends at the edge of the class.
   const off = e => sound(e) || e.fat > 1.01 && 'it has an arrowhead' || e.bar && !(Math.abs(e.x) > 1.17 && Math.abs(e.x) < 1.24) && 'it does not stop just short of the tier bar' || !e.bar && !(Math.abs(e.x) > 1 && Math.abs(e.x) < 1.06) && 'it does not end at the edge of the class';
-  // Tiers on. An arrowhead at the edge of the class, and no bar anywhere.
-  const on = e => sound(e) || e.fat < 3.19 && 'it has no arrowhead' || e.bar && 'a tier bar is showing' || !(Math.abs(e.x) > 1 && Math.abs(e.x) < 1.06) && 'it does not end at the edge of the class';
+  // Tiers on. No bar anywhere, and the line is as it was: blunt, ending where it ends with Tiers off, which is short of where the bar sits or at the edge of the class.
+  const on = e => sound(e) || e.fat > 1.01 && 'it has an arrowhead' || e.hd !== 0 && 'its end is on the way to an arrowhead' || e.bar && 'a tier bar is showing' || !(Math.abs(e.x) > 1.17 && Math.abs(e.x) < 1.24 || Math.abs(e.x) > 1 && Math.abs(e.x) < 1.06) && 'it does not end where it ends with Tiers off';
+  // Every point of every line showing, to compare one moment with another.
+  const drawn = () => page.evaluate(() => { for (let i = 0; i < 240; i++) window.__t.scene.tick(1 / 60); return Object.fromEntries(Object.entries(window.__t.scene.paths()).map(([k, p]) => [k, p.map(v => v.map(x => +x.toFixed(4)))])); });
 
   // Rest on a class. Its lines appear and thicken. Then leave. They thin and fade.
   for (const id of ['BMED 2110', 'MATH 1552', 'BMED 3110']) {
@@ -129,16 +133,20 @@ test('with Tiers off no line has an arrowhead and each stops short of the tier b
   await page.evaluate(() => window.__t.go({ sel: 'BMED 2110', side: null, focus: null })); await frames(90, 'Tiers off, BMED 2110 picked', off);
   expect(seen.bars, 'lines that ran to a class showing its tier bar').toBeGreaterThan(500);
 
-  // Press Tiers with those lines showing. The ends grow into arrowheads over a moment, and are sound all the way through.
-  await page.evaluate(() => window.__t.go({ tier: true, side: null })); await frames(90, 'Tiers just switched on', sound);
+  // Press Tiers with those lines showing. No end grows into an arrowhead, in any frame, and when it has settled every line runs through the very same points.
+  const before = await drawn();
+  expect(Object.keys(before).length, 'lines showing with BMED 2110 picked').toBeGreaterThanOrEqual(6);
+  await page.evaluate(() => window.__t.go({ tier: true, side: null })); await frames(90, 'Tiers just switched on', on);
   await frames(60, 'Tiers on, BMED 2110 picked', on);
+  expect(await drawn(), 'the lines with Tiers on are the lines with Tiers off').toEqual(before);
   await page.evaluate(() => window.__t.go({ sel: null })); await frames(50, 'Tiers on, nothing picked', on);
   await rest('BMED 3110'); await frames(100, 'Tiers on, resting on BMED 3110', on);
   await page.mouse.move(30, 780); await frames(50, 'Tiers on, leaving', on);
 
-  // And back. The arrowheads shrink away and the lines pull back to the bars.
-  await page.evaluate(() => window.__t.go({ tier: false, side: null, sel: 'BMED 2110' })); await frames(90, 'Tiers just switched off', sound);
+  // And back. The bars come back and the lines are still where they were.
+  await page.evaluate(() => window.__t.go({ tier: false, side: null, sel: 'BMED 2110' })); await frames(90, 'Tiers just switched off', off);
   await frames(40, 'Tiers off again', off);
+  expect(await drawn(), 'and the same again with Tiers back off').toEqual(before);
   // The same in the flat view, where the last stretch of a line is shorter.
   await page.evaluate(() => { window.__t.go({ view: 'flat', sel: null, focus: null }); window.__t.scene.settle(); });
   await rest('BMED 2110'); await frames(100, 'flat, Tiers off, resting on BMED 2110', off);
@@ -152,12 +160,12 @@ test('with Tiers off no line has an arrowhead and each stops short of the tier b
 });
 
 // The same thing, measured on the picture itself. Each line's end is found on screen and its width is counted in pixels.
-// With Tiers off the end is no wider than the line. With Tiers on it is an arrowhead, more than three times as wide as the line where it begins.
-// A head that came out as a thin point, which is what the rounding used to do to some of them, is no wider than the line.
+// The end is no wider than the line, with Tiers off and with Tiers on. Until December 24, 2026 the second half of this test looked for an arrowhead
+// with Tiers on, more than three times as wide as the line where it begins. The owner took the arrowheads out that day, so it now looks for the same blunt end.
 test.describe('on a screen with two pixels for every point', () => {
   test.use({ deviceScaleFactor: 2 });
 
-  test('in the picture, lines end blunt with Tiers off and in a full arrowhead with Tiers on', async ({ page }) => {
+  test('in the picture, lines end blunt with Tiers off and just the same with Tiers on', async ({ page }) => {
     await page.addInitScript(() => localStorage.setItem('bme3d-tour', '1'));
     await openApp(page);
     await page.evaluate(() => { window.__t.scene.open(1); window.__t.scene.settle(); window.requestAnimationFrame = () => 0; });
@@ -185,12 +193,12 @@ test.describe('on a screen with two pixels for every point', () => {
     for (const e of blunt) { expect(e.fat, `${e.name} has no arrowhead`).toBe(1);
       for (const w of e.nearEnd) expect(w, `${e.name} with Tiers off: the line is about ${e.line} pixels wide and should be no wider near its end`).toBeLessThanOrEqual(e.line * 1.7 + 1.5); }
 
-    // Tiers on. A full arrowhead: about 3.2 times the line where the head begins, so well over twice as wide a little way in.
+    // Tiers on. The same blunt end: no wider near its end than the line itself, and no wider where an arrowhead used to begin.
     await page.mouse.move(30, 780);
     await page.evaluate(() => window.__t.go({ tier: true, side: null, sel: 'BMED 2110', focus: null }));
-    const arrows = clear(await measure(), 8).filter(e => e.head < e.long * .95);
-    expect(arrows.length, 'arrowheads in plain view with Tiers on').toBeGreaterThanOrEqual(4);
-    for (const e of arrows) { expect(e.fat, `${e.name} has an arrowhead`).toBe(3.2);
-      expect(e.inHead, `${e.name} with Tiers on: the line is about ${e.line} pixels wide and its arrowhead about ${(e.line * 2.8).toFixed(1)} where it was measured`).toBeGreaterThan(e.line * 1.9); }
+    const same = clear(await measure(), 6);
+    expect(same.length, 'line ends in plain view with Tiers on').toBeGreaterThanOrEqual(4);
+    for (const e of same) { expect(e.fat, `${e.name} has no arrowhead with Tiers on`).toBe(1);
+      for (const w of [...e.nearEnd, e.inHead]) expect(w, `${e.name} with Tiers on: the line is about ${e.line} pixels wide and should be no wider near its end`).toBeLessThanOrEqual(e.line * 1.7 + 1.5); }
   });
 });

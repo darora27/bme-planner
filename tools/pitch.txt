@@ -9,7 +9,7 @@ MATH 1552||Integrals and series. A lot of BME opens up once this is done.
 APPH 1040||Fitness, sleep, stress and food, for your own life.
 ENGL 1102||More writing, usually built around one theme your instructor picks.
 BMED 2110||Tracking mass and energy through the body and devices. The first real BME class and it has a reputation for being tough.
-CHEM 1315||One semester of organic chemistry for engineers. Going pre-med? Take CHEM 2311 instead.
+CHEM 1315||One semester of organic chemistry for engineers. BME's pre-health plan has CHEM 2311 in its place.
 COE 2001||Forces on things that are not moving. You need it for biomechanics.
 MATH 2551||Calculus in three dimensions.
 BMED 2250||Small teams work on a real health problem with no single right answer.

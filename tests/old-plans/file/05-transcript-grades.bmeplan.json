@@ -1,0 +1,174 @@
+{
+ "app": "bme-planner",
+ "version": 1,
+ "saved": "2026-12-23",
+ "name": "My plan",
+ "plan": {
+  "rules": {},
+  "work": [],
+  "sem": {
+   "BMED 1000": 1,
+   "CHEM 1211K": 1,
+   "MATH 1551": 0,
+   "MATH 1553": 1,
+   "ENGL 1101": 1,
+   "Poli Sci/US Hist": 4,
+   "CS 1301/1371": 2,
+   "PHYS 2211": 2,
+   "MATH 1552": 1,
+   "APPH 1040": 4,
+   "ENGL 1102": 2,
+   "BMED 2110": 3,
+   "CHEM 1315": 4,
+   "COE 2001": 4,
+   "MATH 2551": 3,
+   "Social Science 1": 4,
+   "BMED 2250": 4,
+   "BMED 3600": 5,
+   "PHYS 2212": 5,
+   "MATH 2552": 5,
+   "Humanities 1": 5,
+   "BMED 2310": 6,
+   "BMED 3100": 6,
+   "ECE 3710": 5,
+   "BMED 2400": 6,
+   "Social Science 2": 6,
+   "Breadth Elective 1": 6,
+   "BMED 3310": 7,
+   "BMED 3410": 7,
+   "BMED 3610": 7,
+   "MSE 2001": 7,
+   "Humanities 2": 7,
+   "Breadth Elective 2": 8,
+   "BMED 3520": 8,
+   "BMED 3110": 7,
+   "ECE 3741": 6,
+   "Depth Elective 1": 8,
+   "Breadth Elective 3": 8,
+   "Breadth Elective 4": 8,
+   "BMED 4602/4723": 9,
+   "BMED 4000": 8,
+   "Depth Elective 2": 9,
+   "Depth Elective 3": 9,
+   "Breadth Elective 5": 9,
+   "Social Science 3": 9
+  },
+  "pick": {},
+  "extra": [],
+  "minors": [],
+  "tags": {},
+  "prog": "bme",
+  "start": 2025,
+  "now": 3,
+  "end": 9,
+  "first": "F",
+  "pre": false,
+  "live": true,
+  "free": false,
+  "back": {},
+  "custom": {},
+  "hist": [
+   {
+    "id": "h0",
+    "code": "MATH 2551",
+    "title": "Some Title",
+    "hrs": 4,
+    "t": 2,
+    "why": "W"
+   }
+  ],
+  "out": {},
+  "real": {
+   "BMED 1000": 1,
+   "CHEM 1211K": 1,
+   "MATH 1553": 1,
+   "ENGL 1101": 1,
+   "CS 1301/1371": 2,
+   "PHYS 2211": 2,
+   "MATH 1552": 1,
+   "ENGL 1102": 2,
+   "BMED 2110": 3,
+   "MATH 2551": 3
+  },
+  "dup": {},
+  "sug": {},
+  "row": null,
+  "pref": null,
+  "cred": null,
+  "grades": {
+   "CHEM 1211K": {
+    "c": "CHEM 1211K",
+    "p": [
+     [
+      "A",
+      4
+     ]
+    ]
+   },
+   "MATH 1552": {
+    "c": "MATH 1552",
+    "p": [
+     [
+      "A",
+      4
+     ]
+    ]
+   },
+   "MATH 1553": {
+    "c": "MATH 1553",
+    "p": [
+     [
+      "B",
+      2
+     ]
+    ]
+   },
+   "ENGL 1101": {
+    "c": "ENGL 1101",
+    "p": [
+     [
+      "A",
+      3
+     ]
+    ]
+   },
+   "BMED 1000": {
+    "c": "BMED 1000",
+    "p": [
+     [
+      "A",
+      1
+     ]
+    ]
+   },
+   "PHYS 2211": {
+    "c": "PHYS 2211",
+    "p": [
+     [
+      "C",
+      4
+     ]
+    ]
+   },
+   "CS 1301/1371": {
+    "c": "CS 1301/1371",
+    "p": [
+     [
+      "A",
+      3
+     ]
+    ]
+   },
+   "ENGL 1102": {
+    "c": "ENGL 1102",
+    "p": [
+     [
+      "A",
+      3
+     ]
+    ]
+   }
+  },
+  "base": null
+ }
+}

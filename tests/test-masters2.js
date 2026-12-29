@@ -1,3 +1,4 @@
+require('./kept.js'); // the program is tested on the kept copy of the records, not on today's. tests/kept.js says why.
 const {PROGS}=require('../app/plan.js'),{OPTS}=require('../app/optimize.js'),W=require('../app/week.js'),A=require('assert'),S=t=>t===2.5?'U':t===2?'S':'F';
 for(const [k,tot] of [['bmems',30],['msa',36]]){const P=PROGS[k],O=OPTS[k],f=P.fresh();A.equal(P.TOTAL,tot);A.deepEqual(P.clean(JSON.parse(JSON.stringify(f))),f);A.deepEqual(P.issues(P.courses(f)),{});let open=0,n=0,seen=new Set();
  for(const ar of P.DATA.areas?P.DATA.areas.map(a=>a.key):[''])for(const l of ['','a','b','m','d','t','n','i','s','h','ab','mn','td']){const r=O.best(f,{likes:l,area:ar}),cs=P.courses(r.p);n++;open+=r.left;if(r.left)console.log('OPEN',k,ar,l,cs.filter(c=>c.slot&&!c.filled).map(c=>c.id).join());

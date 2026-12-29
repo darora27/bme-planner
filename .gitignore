@@ -7,6 +7,9 @@ dist/
 *ranscript*.txt
 tools/gt/
 *.png
+# but the two tab icons are part of the page, so they are kept
+!app/icon.png
+!app/icon-180.png
 # what the browser tests leave behind
 test-results/
 playwright-report/
@@ -16,3 +19,8 @@ backups/
 # what Cloudflare's deploy tool writes while it works
 .cloudflare/
 .wrangler/
+# the outside audit of December 23, 2026 and its tests that are still red. Both stay off GitHub and off the live site
+audit/
+tests-audit/
+# the cut list of December 24, 2026: what an outside team found that can come out of the site. It stays off GitHub and off the live site
+cuts/

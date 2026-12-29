@@ -1,0 +1,65 @@
+{
+ "app": "bme-planner",
+ "version": 1,
+ "saved": "2026-12-23",
+ "name": "Analytics masters",
+ "plan": {
+  "rules": {},
+  "work": [],
+  "sem": {
+   "CSE 6040": 1,
+   "ISYE 6501": 1,
+   "MGT 8803": 1,
+   "Statistics 1": 1,
+   "Operations Research": 1,
+   "CSE 6242": 2,
+   "MGT 6203": 2,
+   "Statistics 2": 2,
+   "Business Elective 1": 2,
+   "Business Elective 2": 2,
+   "MGT 6748": 2.5
+  },
+  "pick": {
+   "Statistics 1": "CSE 6740",
+   "Statistics 2": "ISYE 6402",
+   "Operations Research": "ISYE 6644",
+   "Business Elective 1": "MGT 6450",
+   "Business Elective 2": "MGT 6310"
+  },
+  "extra": [],
+  "minors": [],
+  "tags": {},
+  "prog": "msa",
+  "start": 2027,
+  "now": 1,
+  "end": 2,
+  "first": "F",
+  "pre": false,
+  "live": false,
+  "free": false,
+  "back": {},
+  "custom": {},
+  "hist": [],
+  "out": {},
+  "real": {},
+  "dup": {},
+  "sug": {
+   "Statistics 1": "It runs often and fits your plan.",
+   "Statistics 2": "It runs often and fits your plan.",
+   "Operations Research": "It runs often and fits your plan.",
+   "Business Elective 1": "It runs often and fits your plan.",
+   "Business Elective 2": "It runs often and fits your plan."
+  },
+  "row": null,
+  "pref": {
+   "likes": "",
+   "minor": "none",
+   "aim": "time",
+   "max": 15,
+   "med": false
+  },
+  "cred": null,
+  "grades": {},
+  "base": null
+ }
+}

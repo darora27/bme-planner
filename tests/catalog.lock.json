@@ -1,6 +1,6 @@
 {
   "about": "A recorded copy of the facts in app/data.js. Do not edit by hand. See the top of tests/test-catalog.js.",
-  "recorded": "2026-12-20",
+  "recorded": "2026-12-23",
   "hours": 128,
   "required": {
     "BMED 1000": {"hrs":1,"std":1,"before":[],"with":[]},
@@ -25,13 +25,13 @@
     "MATH 2552": {"hrs":4,"std":4,"before":["MATH 1552","MATH 1553"],"with":[]},
     "Humanities 1": {"hrs":3,"std":4,"before":[],"with":[]},
     "BMED 2310": {"hrs":3,"std":5,"before":["BMED 2110","BMED 2250","PHYS 2211"],"with":[]},
-    "BMED 3100": {"hrs":3,"std":5,"before":["BMED 3600"],"with":[]},
+    "BMED 3100": {"hrs":3,"std":6,"before":["BMED 3600"],"with":[]},
     "ECE 3710": {"hrs":2,"std":5,"before":[],"with":["PHYS 2212"]},
     "BMED 2400": {"hrs":3,"std":5,"before":["CS 1301/1371","MATH 1552"],"with":[]},
     "Social Science 2": {"hrs":3,"std":5,"before":[],"with":[]},
     "Breadth Elective 1": {"hrs":3,"std":5,"before":[],"with":[]},
     "BMED 3310": {"hrs":3,"std":6,"before":["BMED 2110","MATH 2551","MATH 2552","PHYS 2211"],"with":[]},
-    "BMED 3410": {"hrs":3,"std":6,"before":["COE 2001","MATH 2551"],"with":[]},
+    "BMED 3410": {"hrs":3,"std":5,"before":["COE 2001","MATH 2551"],"with":[]},
     "BMED 3610": {"hrs":2,"std":6,"before":["BMED 2400"],"with":["BMED 3600"]},
     "MSE 2001": {"hrs":3,"std":6,"before":["CHEM 1211K"],"with":[]},
     "Humanities 2": {"hrs":3,"std":6,"before":[],"with":[]},

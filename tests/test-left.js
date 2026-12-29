@@ -1,3 +1,4 @@
+require('./kept.js'); // the program is tested on the kept copy of the records, not on today's. tests/kept.js says why.
 // What is left to place, why a class goes early, and what happens if it waits (app/guide.js).
 // These feed the "What is left" list, the reasons on suggestions and the "if it waits" line on a class card.
 // Run: node tests/test-left.js
@@ -59,7 +60,8 @@ const needs = Object.fromEntries(P.DATA.required.map(c => [c.code, c.before.conc
   const chem = G.reason(P, b, 'CHEM 1211K');
   A.equal(G.why(chem, 1), 'BMED 2110 and 2 more need it first. It can wait until semester 4.');
   A.equal(G.why(chem, 4), 'Take it now. BMED 2110 and 2 more need it first, and any later you finish late.');
-  A.equal(G.why(G.reason(P, b, 'APPH 1040'), 2), 'Nothing waits on it, so any semester works.');
+  // Changed on purpose on December 24, 2026, with the cut list (9): the sentence used to end ", so any semester works."
+  A.equal(G.why(G.reason(P, b, 'APPH 1040'), 2), 'Nothing waits on it.');
   A.equal(G.why(G.reason(P, b, 'BMED 3110'), 6), 'BMED 4602/4723 needs it by the same semester. It can wait until semester 8.');
   A.equal(G.why(G.reason(P, b, 'ENGL 1101'), 1), 'ENGL 1102 needs it first. It can wait until semester 7.');
   A.equal(G.short(chem), 'Needed for BMED 2110 and 2 more'); A.equal(G.short(G.reason(P, b, 'APPH 1040')), 'Nothing waits on it');
@@ -74,7 +76,9 @@ const needs = Object.fromEntries(P.DATA.required.map(c => [c.code, c.before.conc
   for (const c of P.courses(p)) {
     const w = G.wait(P, p, c.id), text = G.waitText(w);
     A.deepEqual(p, before, 'wait only reads the plan');
-    A(w && text, `${c.id} gets an answer`);
+    // Changed on purpose on December 24, 2026, with the cut list (21): when a class can wait and nothing else changes, there is nothing to say, so the card says nothing.
+    A(w, `${c.id} gets an answer`);
+    A.equal(!text, !w.off && !w.stuck && !w.late && !w.moves.length && !(w.heavy && w.heavy[0]), `${c.id}: it says nothing only when waiting changes nothing`);
     A(w.to > c.t, `${c.id} waits to a later semester`);
     if (w.off || w.stuck) continue;
     // Do what it says and check the result really works.
@@ -85,7 +89,7 @@ const needs = Object.fromEntries(P.DATA.required.map(c => [c.code, c.before.conc
     if (w.late) { A(w.to > p.end || P.pushLater(P.clean({ ...copy(p), sem: { ...p.sem, [c.id]: w.to } })) === null, `${c.id}: it really cannot finish on time`); A.notEqual(w.late, w.was); }
     else A.equal(P.termName(q, Math.max(...Object.values(q.sem))), w.was, `${c.id}: it still finishes in ${w.was}`);
   }
-  A.equal(G.waitText(G.wait(P, p, 'APPH 1040')), 'It can wait until semester 3. Nothing else has to move.');
+  A.equal(G.waitText(G.wait(P, p, 'APPH 1040')), '');
   A.equal(G.waitText(G.wait(P, p, 'ENGL 1101')), 'If it waits until semester 2, ENGL 1102 moves later too. You still finish in Spring 2030.');
   A.equal(G.waitText(G.wait(P, p, 'BMED 4000')), 'If it waits until semester 9, you finish in Fall 2030 instead of Spring 2030.');
   A(/^If it waits until semester 4, BMED 2250 and BMED 2310 move later too/.test(G.waitText(G.wait(P, p, 'BMED 2110'))));
@@ -93,7 +97,7 @@ const needs = Object.fromEntries(P.DATA.required.map(c => [c.code, c.before.conc
   {
     const place = (q, list) => { for (const [i, t] of list) { delete q.out[i]; q.sem[i] = t; } return P.clean(q); };
     const early = place(blank(), [['CHEM 1211K', 1], ['MATH 1551', 1]]);
-    A.equal(G.waitText(G.wait(P, early, 'CHEM 1211K')), 'It can wait until semester 2. Nothing else has to move.');
+    A.equal(G.waitText(G.wait(P, early, 'CHEM 1211K')), '');
     const last = G.reason(P, early, 'CHEM 1211K').last, onEdge = place(blank(), [['CHEM 1211K', last]]);
     A.equal(G.waitText(G.wait(P, onEdge, 'CHEM 1211K')), `If it waits until semester ${last + 1}, you finish in Fall 2030 instead of Spring 2030.`);
   }

@@ -1,3 +1,4 @@
+require('./kept.js'); // the program is tested on the kept copy of the records, not on today's. tests/kept.js says why.
 // The prereq fix, blank plans, tiers and T&M.
 const P=require('../app/plan.js'),O=require('../app/optimize.js'),T=require('../app/transcript.js'),A=require('assert');
 const row=(c,h,g)=>`${c} Georgia Tech-Atlanta * US Some Title ${g} ${h}.000 0.00`,S={F:'Fall',S:'Spring'};
@@ -28,7 +29,9 @@ for(const [id,t] of [['MATH 1551',2],['CHEM 1211K',2],['ENGL 1101',1],['APPH 104
 b=P.blank(P.fresh(),true);delete b.out['MATH 1551'];b.sem['MATH 1551']=7;k=O.best(P.clean(b),{likes:'',minor:'none',aim:'time',max:16});A(k&&(k.moved||k.sooner),'says a shorter plan exists');
 // one year done, rest blank
 {const z=P.blank(T.apply(T.suggest(T.parse(text([['F',2025,std[1]],['S',2026,std[2]]])))).p);A.equal(P.courses(z).length,std[1].length+std[2].length);A.equal(z.now,3);}
-// T&M only starts in a fall and keeps its order
-{const z=P.fill(P.fresh(),'engbus',18),c=P.courses(z.p),at=x=>c.find(y=>y.code===x).t;A(z.ok,'t&m fits');A(z.done);A.deepEqual(['MGT 3743','MGT 3744','MGT 4741','MGT 4742'].map(at),[5,6,7,8]);console.log('T&M busiest',z.load,'extra classes',z.extra);}
-{const g=P.DATA.required.filter(c=>c.title);A.equal(P.tier('BMED 3310'),1);A.equal(P.tier('BMED 2110'),3);A.equal(P.tier('NONE 1'),0);A(g.every(c=>P.onCC(c.code)&&P.tier(c.code)));for(const n of [1,2,3])console.log(n,g.filter(c=>P.tier(c.code)===n).sort((a,b)=>(P.gpa(a.code)||9)-(P.gpa(b.code)||9)).map(c=>c.code).join(', '));}
+// T&M keeps its order, and each class sits in a season the saved class lists show it ran in.
+// It used to be held to a fall start by a season typed by hand. MGT 3743 has run in 5 of the last 5 springs, so that was taken off on December 23, 2026.
+{const z=P.fill(P.fresh(),'engbus',18),c=P.courses(z.p),at=x=>c.find(y=>y.code===x).t,K=['MGT 3743','MGT 3744','MGT 4741','MGT 4742'],T=K.map(at);A(z.ok,'t&m fits');A(z.done);A(T.every((t,i)=>!i||t>T[i-1]),'t&m is out of order: '+T);for(const k of K)A(P.ranIn(k,P.seasonOf(z.p,at(k)))>0,k+' sits in a season it has not run in');console.log('T&M in',T.join(', '),'busiest',z.load,'extra classes',z.extra);}
+// Changed on purpose on December 25, 2026: the owner moved the colors to "3.2 and below is red, 3.2 to 3.7 is yellow, 3.7 and up is green". BMED 2110 is 3.57, which was easiest and is the middle now. BMED 1000 is 3.89.
+{const g=P.DATA.required.filter(c=>c.title);A.equal(P.tier('BMED 3310'),1);A.equal(P.tier('BMED 2110'),2);A.equal(P.tier('BMED 1000'),3);A.equal(P.tier('NONE 1'),0);A(g.every(c=>P.onCC(c.code)&&P.tier(c.code)));for(const n of [1,2,3])console.log(n,g.filter(c=>P.tier(c.code)===n).sort((a,b)=>(P.gpa(a.code)||9)-(P.gpa(b.code)||9)).map(c=>c.code).join(', '));}
 console.log('builder tests passed');

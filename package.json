@@ -5,10 +5,13 @@
   "description": "A 3D four year planner for Georgia Tech BME students",
   "license": "MIT",
   "scripts": {
-    "start": "python3 -m http.server 8000 --directory app",
+    "start": "node tests/paths/serve.js 8000",
     "test": "node tests/run.js",
     "test:paths": "playwright test",
     "test:all": "node tests/run.js && playwright test",
+    "ratings": "node tools/ratings.js",
+    "data": "node tools/data.js",
+    "board": "node tools/board.js",
     "deploy": "npx --yes cf@1.2.0 deploy ./app",
     "preview": "npx --yes cf@1.2.0 previews deploy ./app"
   },

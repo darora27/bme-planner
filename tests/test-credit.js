@@ -1,3 +1,4 @@
+require('./kept.js'); // the program is tested on the kept copy of the records, not on today's. tests/kept.js says why.
 const P=require('../app/plan.js'),C=require('../app/credit.js'),O=require('../app/optimize.js'),A=require('assert');
 const at0=p=>P.courses(p).filter(c=>c.t===0).map(c=>c.id).sort(),mk=c=>P.blank(C.apply(P.fresh(),{has:[],skip:[],...c}));
 let p=mk({ap:{calcbc:5,lang:4,lit:5,physm:4,physe:5,csa:4,chem:5,ush:5,gov:5,macro:4,psych:5,stats:5,bio:4,span:4}});
@@ -17,9 +18,6 @@ p=mk({ap:{},has:['MATH 1551','Social Science 1','PSYC 1101','ENGL 1101']});A.dee
 A.deepEqual(at0(mk({ap:{calcab:4,calcbc:3}})),['MATH 1551']);A.equal(at0(mk({ap:{world:5,afam:5}})).length,2);A.equal(at0(mk({ap:{}})).length,0);A(at0(mk({ap:{comp:5,gov:5}})).length===1);
 for(const a of C.AP)for(const s of [1,2,3,4,5]){const z=mk({ap:{[a.key]:s}});A.deepEqual(P.clean(JSON.parse(JSON.stringify(z))),z);A.deepEqual(at0(C.apply(z,C.from(z))).filter(x=>!/^ap/.test(x)),at0(z).filter(x=>!/^ap/.test(x)),a.key+s);}
 {const all=Object.fromEntries(C.AP.map(a=>[a.key,5])),z=mk({ap:all});A.deepEqual(P.issues(P.courses(z)),{});A(O.best(z,{likes:'',minor:'none',aim:'time',max:16}));}
-// score reports in a few layouts
-const S=t=>Object.fromEntries(C.read(t).map(x=>[x.key,x.score]));
-A.deepEqual(S('AP® Score Report 2026 AP Calculus BC Score 5 Calculus AB Subscore 4 AP English Language and Composition 4 May 13, 2026 AP Physics C: Mechanics 3 AP Physics C: Electricity and Magnetism 5 AP United States History (07) 2025 4'),{calcbc:5,lang:4,physm:3,physe:5,ush:4});
-A.deepEqual(S('2025 Calculus BC 5 Extremely Qualified 2025 Calculus AB Subgrade 5 2024 World History: Modern 4 Well Qualified 2024 Computer Science Principles 5 2025 Computer Science A 4 Precalculus 3'),{calcbc:5,world:4,csp:5,csa:4,precalc:3});
-A.deepEqual(S('AP Chemistry Your Score: 4 out of 5 AP Chemistry Your Score: 5 out of 5'),{chem:5});A.deepEqual(S('AP Biology score pending'),{bio:0});A.deepEqual(S('Government and Politics: United States 4 Government and Politics: Comparative 5 U.S. Government and Politics 3'),{gov:4,comp:5});A.deepEqual(S('my dog ate 4 shoes'),{});
+// Changed on purpose on December 24, 2026, with the cut list (10): five checks here fed score reports in a few layouts to the reader. The reader is gone, and students tap their exams and scores.
+A(!C.read&&C.AP.length===38&&C.AP.every(a=>!('re' in a)));
 console.log('credit tests passed');

@@ -11,7 +11,7 @@ test.describe('on a computer that cannot draw 3D', () => {
     });
     guard.allow(/Error creating WebGL context/); // three.js says this once, and the app is expected to carry on
     await page.goto('/');
-    await expect(page.locator('#hint')).toHaveText('The 3D view could not load here. The search box, the semester buttons and the panels all still work.');
+    await expect(page.locator('#hint')).toHaveText('The 3D view could not load here. Use the search box and the buttons along the bottom.');
   });
 
   test('a class can still be looked up and moved', async ({ page }) => {
@@ -29,7 +29,8 @@ test.describe('on a computer that cannot draw 3D', () => {
     await page.keyboard.press('Enter');
     await expect(page.locator('#side')).toContainText('Foundations of Health');
     await page.getByRole('button', { name: /^Semester 3, .*, works$/ }).click();
-    await expect(page.locator('#toast')).toHaveText('APPH 1040 moved to semester 3.');
+    // Changed on purpose on December 25, 2026, with the cut list (32): this message is read out by a screen reader and no longer shown, so the test reads the line it is read from.
+    await expect(page.locator('#said')).toHaveText('APPH 1040 moved to semester 3.');
     expect((await saved(page)).plans[0].p.sem['APPH 1040']).toBe(3);
 
     await page.getByRole('button', { name: 'Undo' }).click();
@@ -38,7 +39,8 @@ test.describe('on a computer that cannot draw 3D', () => {
 
   test('a new student can still build a schedule', async ({ page }) => {
     await page.locator('#tour').getByRole('button', { name: 'I am new' }).click();
-    await page.getByRole('button', { name: 'Give me a blank schedule' }).click();
+    // Changed on purpose on December 24, 2026, with the cut list (6): this pressed "Give me a blank schedule" in the box "How do you want to start?". The box is gone. With no credit added, "Place classes myself" gives the same blank schedule.
+    await page.getByRole('button', { name: 'Place classes myself' }).click();
     await expect(page.getByRole('heading', { name: 'Build your schedule' })).toBeVisible();
     await expect(header(page).hours).toHaveText('0');
 

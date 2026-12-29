@@ -21,6 +21,9 @@ var Week = (function () {
     go(0, [], []); if (best.length) return {none, picks: best[Math.min(skip, best.length - 1)].picks, last: best.length <= skip};
     for (let i = 0; i < L.length; i++) for (let j = i + 1; j < L.length; j++) if (L[i].W.every(a => L[j].W.every(b => hits(a.at, b.at)))) return {none, clash: [L[i].c, L[j].c]}; return {none, clash: L.map(x => x.c)};
   }
-  return {PAST, solve, ways, hits, has: c => !!ways(c).length};
+  // Every section of a class on the newest schedule, for the class card: [{id, r}], r as in times.js. A class that stands for two (CS 1301/1371) or comes with
+  // a lab class (BIOS 1107+L) gets the class number in front of each section.
+  const rows = code => { const keys = [...(real[code] || [code]), ...(extra[code] ? [extra[code]] : [])].filter(k => NEW[k]).sort(); return keys.flatMap(k => NEW[k].map(r => ({id: keys.length > 1 ? k + ' ' + r[0] : r[0], k, r}))); };
+  return {PAST, solve, ways, hits, rows, has: c => !!ways(c).length};
 })();
 if (typeof module !== 'undefined') module.exports = Week;

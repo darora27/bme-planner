@@ -8,7 +8,6 @@ const { test, expect, openApp, settle } = require('./app');
 const SYMBOLS = [['[data-view=stack]', 'Stack'], ['[data-view=flat]', 'Flat'], ['#tiers', 'Tiers'], ['#build', 'Build'], ['#opt', 'Optimize'], ['#morebtn', 'More']];
 const skipWelcome = async page => {
   await page.locator('#tour').getByRole('button', { name: 'Just look around' }).click();
-  await page.locator('#tour').getByRole('button', { name: 'Skip' }).click();
 };
 // What one header button shows and what it is called.
 const look = (page, sel) => page.locator(sel).evaluate(b => {
@@ -52,9 +51,10 @@ test('Stack, Flat, Tiers, Build, Optimize and More are symbols that keep their n
   await expect(page.locator('#more')).toBeVisible();
   await page.keyboard.press('Escape');
 
+  // Changed on purpose on December 26, 2026: pressing it opened the questions, "Fill in the rest of my plan". It is one press now and leaves a message.
   await page.getByRole('button', { name: 'Optimize', exact: true }).click();
-  await expect(page.getByRole('heading', { name: 'Fill in the rest of my plan' })).toBeVisible();
-  await page.keyboard.press('Escape');
+  await expect(page.locator('#toast')).toContainText('Done. This plan ends in');
+  await page.locator('#toast').getByRole('button', { name: 'Ok' }).click();
 
   // The header is redrawn after every change to the plan. The symbols have to come through that.
   await settle(page);
@@ -105,19 +105,24 @@ test('turning the menu into a symbol does not change how tall the header is', as
   expect(tall).toEqual({ header: 64, box: 40 });
 });
 
+// Changed on purpose on December 24, 2026, with the cut list (18): this used to read the note on a minor's card, "on the same scale as Tiers", with the pyramid beside the word. The word Tiers went from that note
+// and its pyramid went with it. The one sentence left that names a header button is in What to take next, when nothing is planned: it names Optimize.
 test('a sentence that names a header button shows that button\'s symbol next to the name', async ({ page }) => {
   await openApp(page);
   await skipWelcome(page);
-  // The card for a minor ranks its classes by how hard they run and says the colors are on the same scale as Tiers.
-  await page.getByRole('button', { name: 'More', exact: true }).click();
-  await page.locator('#minors').click();
-  await page.locator('#side button[data-minor=premed]').click();
-  const note = page.locator('#side p.s', { hasText: 'on the same scale as Tiers' });
-  await expect(note).toBeVisible();
-  const [inNote, inHeader] = [await note.locator('svg.insym').innerHTML(), await page.locator('#tiers svg').innerHTML()];
-  expect(inNote, 'the same drawing as the Tiers button').toBe(inHeader);
+  await page.evaluate(() => { window.__t.ACT.buildrest(); window.__t.go({ side: 'next' }); });
+  const note = page.locator('#side p', { hasText: 'Press Optimize' });
+  await expect(note).toHaveText('Nothing is planned for next semester. Press Optimize, the  button at the top, to fill it in.');
+  const [inNote, inHeader] = [await note.locator('svg.insym').innerHTML(), await page.locator('#opt svg').innerHTML()];
+  expect(inNote, 'the same drawing as the Optimize button').toBe(inHeader);
   const size = await note.locator('svg.insym').boundingBox();
   expect(Math.round(size.width), 'small enough to sit in a line of text').toBe(16);
+  // The note on a minor's card no longer names Tiers, so it has no drawing in it.
+  await page.evaluate(() => window.__t.go({ side: 'minor', minor: 'premed' }));
+  const gpa = page.locator('#side p.s', { hasText: 'Average GPA from Course Critique.' });
+  // Changed on purpose on December 25, 2026: nothing is marked older since every class was read off Course Critique.
+  await expect(gpa).toHaveText('Average GPA from Course Critique. Small classes can swing a lot.');
+  await expect(gpa.locator('svg')).toHaveCount(0);
 });
 
 test('a masters plan keeps the word Electives on the button, since it does a different job there', async ({ page }) => {
@@ -174,7 +179,23 @@ test.describe('on a phone', () => {
       expect(got.name, 'a new plan is called My plan').toBe('My plan');
       expect(got.nameCut, `the plan name is whole on a screen ${width} wide`).toBe(false);
       if (got.hintCut !== null) expect(got.hintCut, `the search hint is whole on a screen ${width} wide`).toBe(false);
-      expect(got.tall, `the header is two rows at most on a screen ${width} wide`).toBeLessThanOrEqual(100);
+      // Each symbol has its name under it since December 24, 2026, first up to 560 wide and from that evening at every width, so two rows are taller: 130 at most, where it was 100.
+      expect(got.tall, `the header is two rows at most on a screen ${width} wide`).toBeLessThanOrEqual(130);
     }
   });
+});
+
+// December 23, 2026. A two way choice added to the Optimize questions borrowed the class name of these two buttons, and its rules quietly gave them a box and a line between them.
+// The questions have their own class now, .sg. This holds the look the owner approved, so a new rule cannot change it again without a test going red.
+test('the Stack and Flat buttons keep their look, with no box around them and no line between them', async ({ page }) => {
+  await openApp(page);
+  const look = await page.evaluate(() => { const g = document.querySelector('header .seg'), c = getComputedStyle(g), b = [...g.querySelectorAll('button')].map(x => getComputedStyle(x));
+    return { box: c.borderTopColor, clip: c.overflow, line: b[1].borderLeftWidth, round: b[0].borderRadius, tall: b[0].minHeight, pad: b[0].padding }; });
+  expect(look).toEqual({ box: 'rgba(0, 0, 0, 0)', clip: 'visible', line: '0px', round: '7px', tall: '32px', pad: '3px 8px' });
+  // And the sheet behind "Change" does not use that class. Changed on purpose on December 26, 2026: the questions had two such rows. The sheet has one, the goal.
+  await page.locator('#tour').getByRole('button', { name: 'Just look around' }).click();
+  await page.locator('#opt').click();
+  await page.locator('#toast').getByRole('button', { name: 'Change' }).click();
+  await expect(page.locator('#modal .sg')).toHaveCount(1);
+  await expect(page.locator('#modal .seg')).toHaveCount(0);
 });

@@ -1,0 +1,212 @@
+[
+ {
+  "name": "01-standard-untouched",
+  "title": "Opened the site, changed nothing",
+  "file": "My plan.bmeplan.json",
+  "hours": "128",
+  "header": "Prereqs all set"
+ },
+ {
+  "name": "02-moved-by-hand",
+  "title": "The standard plan with four classes moved by hand",
+  "file": "My plan.bmeplan.json",
+  "hours": "128",
+  "header": "Prereqs all set"
+ },
+ {
+  "name": "03-first-year-ap",
+  "title": "A first year with AP credit who had it built",
+  "file": "My plan.bmeplan.json",
+  "hours": "128",
+  "header": "Prereqs all set"
+ },
+ {
+  "name": "04-three-finished",
+  "title": "Three semesters finished, set by hand, no transcript",
+  "file": "My plan.bmeplan.json",
+  "hours": "128",
+  "header": "Prereqs all set"
+ },
+ {
+  "name": "05-transcript-grades",
+  "title": "A transcript import with grades kept, one class dropped with a W",
+  "file": "My plan.bmeplan.json",
+  "hours": "128",
+  "header": "Prereqs all set"
+ },
+ {
+  "name": "06-failed-then-passed",
+  "title": "A failed MATH 1552 with its second try, a D, grades kept",
+  "file": "My plan.bmeplan.json",
+  "hours": "128",
+  "header": "Prereqs all set"
+ },
+ {
+  "name": "07-premed",
+  "title": "Pre-med picked in Optimize",
+  "file": "My plan.bmeplan.json",
+  "hours": "129",
+  "header": "Prereqs all set"
+ },
+ {
+  "name": "08-minor-aiml",
+  "title": "One minor: Artificial Intelligence and Machine Learning",
+  "file": "My plan.bmeplan.json",
+  "hours": "128",
+  "header": "Prereqs all set"
+ },
+ {
+  "name": "09-minor-robo",
+  "title": "One minor: Robotics, with one class marked by hand",
+  "file": "My plan.bmeplan.json",
+  "hours": "128",
+  "header": "Prereqs all set"
+ },
+ {
+  "name": "10-minor-cspe",
+  "title": "One minor: Computing and People",
+  "file": "My plan.bmeplan.json",
+  "hours": "128",
+  "header": "Prereqs all set"
+ },
+ {
+  "name": "11-minor-mse",
+  "title": "One minor: Materials",
+  "file": "My plan.bmeplan.json",
+  "hours": "128",
+  "header": "Prereqs all set"
+ },
+ {
+  "name": "12-two-minors",
+  "title": "Two minors at once: AI and machine learning, and Physiology",
+  "file": "My plan.bmeplan.json",
+  "hours": "128",
+  "header": "Prereqs all set"
+ },
+ {
+  "name": "13-minor-computing-and-business",
+  "title": "The Computing and Business minor, with two classes marked for it by hand",
+  "file": "My plan.bmeplan.json",
+  "hours": "128",
+  "header": "Prereqs all set"
+ },
+ {
+  "name": "14-minor-technology-and-business",
+  "title": "The Technology and Business minor, with two classes marked for it by hand",
+  "file": "My plan.bmeplan.json",
+  "hours": "128",
+  "header": "Prereqs all set"
+ },
+ {
+  "name": "15-minor-biomedical-engineering",
+  "title": "The Biomedical Engineering minor, with two classes marked for it by hand",
+  "file": "My plan.bmeplan.json",
+  "hours": "128",
+  "header": "Prereqs all set"
+ },
+ {
+  "name": "16-summer",
+  "title": "A summer in use: ENGL 1102, MATH 2551 and CHEM 1315 in the first summer",
+  "file": "My plan.bmeplan.json",
+  "hours": "128",
+  "header": "Prereqs all set"
+ },
+ {
+  "name": "17-masters-beside",
+  "title": "A bachelor plan with one move and a masters plan beside it",
+  "file": "Innovation masters.bmeplan.json",
+  "hours": "36",
+  "header": "Prereqs all set"
+ },
+ {
+  "name": "18-typed-in-class",
+  "title": "A class typed in by hand (VIP 3601, 1 hour) and one that did not count",
+  "file": "My plan.bmeplan.json",
+  "hours": "128",
+  "header": "Prereqs all set"
+ },
+ {
+  "name": "19-every-elective",
+  "title": "Every elective named by Optimize",
+  "file": "My plan.bmeplan.json",
+  "hours": "128",
+  "header": "Prereqs all set"
+ },
+ {
+  "name": "20-copy",
+  "title": "A plan and its copy, the copy changed",
+  "file": "My plan copy.bmeplan.json",
+  "hours": "128",
+  "header": "Prereqs all set"
+ },
+ {
+  "name": "21-unlocked-what-if",
+  "title": "A transcript student with everything unlocked and one finished class moved",
+  "file": "My plan.bmeplan.json",
+  "hours": "128",
+  "header": "1 problem"
+ },
+ {
+  "name": "22-coop",
+  "title": "A co-op in three work terms",
+  "file": "My plan.bmeplan.json",
+  "hours": "128",
+  "header": "Prereqs all set"
+ },
+ {
+  "name": "23-half-built",
+  "title": "A blank plan with two semesters placed, the rest still on the list",
+  "file": "My plan.bmeplan.json",
+  "hours": "31",
+  "header": "34 left to place"
+ },
+ {
+  "name": "24-junior-transcript",
+  "title": "A junior, two semesters from the end, filled in with Optimize",
+  "file": "My plan.bmeplan.json",
+  "hours": "128",
+  "header": "Prereqs all set"
+ },
+ {
+  "name": "25-minor-cspe-2340-early",
+  "title": "Computing and People, with CS 2340 moved by hand into the same semester as CS 1332 (allowed today)",
+  "file": "My plan.bmeplan.json",
+  "hours": "128",
+  "header": "Prereqs all set"
+ },
+ {
+  "name": "26-masters-bmems",
+  "title": "BME masters beside a bachelor plan",
+  "file": "BME masters.bmeplan.json",
+  "hours": "30",
+  "header": "Prereqs all set"
+ },
+ {
+  "name": "27-masters-msa",
+  "title": "Analytics masters beside a bachelor plan",
+  "file": "Analytics masters.bmeplan.json",
+  "hours": "36",
+  "header": "Prereqs all set"
+ },
+ {
+  "name": "28-changed-rules",
+  "title": "Four order rules changed in the Rules window, and classes moved to match",
+  "file": "My plan.bmeplan.json",
+  "hours": "128",
+  "header": "Prereqs all set"
+ },
+ {
+  "name": "29-later-grades",
+  "title": "In the third semester, with grades tapped for past semesters and guessed for two later ones",
+  "file": "My plan.bmeplan.json",
+  "hours": "128",
+  "header": "Prereqs all set"
+ },
+ {
+  "name": "30-own-hours",
+  "title": "Plan 21 again with hours of the student's own on two classes: 4 on one, 1 on the other. Added December 29, 2026 and written down with version 78, not the first public version",
+  "file": "My plan.bmeplan.json",
+  "hours": "127",
+  "header": "1 problem"
+ }
+]

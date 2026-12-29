@@ -11,7 +11,7 @@ test('opens on the official plan with a clear first step', async ({ page }) => {
 
   // A new visitor is offered the two ways to start.
   await expect(page.locator('#tour')).toBeVisible();
-  await expect(page.locator('#tour').getByRole('button', { name: 'Upload' })).toBeVisible();
+  await expect(page.locator('#tour').getByRole('button', { name: 'I already go to Tech' })).toBeVisible();
   await expect(page.locator('#tour').getByRole('button', { name: 'I am new' })).toBeVisible();
 
   // The 3D picture really drew. Eight semesters, and far more colors than a blank screen has.
@@ -29,14 +29,16 @@ test('the welcome card gives two ways in and a way to just look', async ({ page 
   await expect(card).toContainText('Behind this is Georgia Tech\u2019s standard plan.');
   await expect(card.getByRole('button', { name: 'I am new to Tech' })).toBeVisible();
   await expect(card.getByRole('button', { name: 'I already go to Tech' })).toBeVisible();
+  // And a way to see a finished plan first. tests/paths/example.spec.js follows that one.
+  await expect(card.getByRole('button', { name: 'See an example plan' })).toBeVisible();
 
-  // Just looking gets three short tips, and after that the page stays out of the way, even after a reload.
+  // Changed on purpose on December 24, 2026, with the cut list (16): just looking used to get three short tips, with Next, Got it and Skip. Now it shows the plan and the line at the bottom,
+  // and after that the page stays out of the way, even after a reload.
   await card.getByRole('button', { name: 'Just look around' }).click();
-  await expect(card).toContainText('Each panel is a semester');
-  await card.getByRole('button', { name: 'Next' }).click();
-  await card.getByRole('button', { name: 'Next' }).click();
-  await card.getByRole('button', { name: 'Got it' }).click();
   await expect(card).toBeHidden();
+  for (const name of ['Next', 'Got it', 'Skip']) await expect(page.getByRole('button', { name, exact: true })).toHaveCount(0);
+  await expect(page.locator('#hint')).toHaveCSS('opacity', '1');
+  await expect(page.locator('#hint')).toHaveText(/^(Move your cursor to open it up\.|Click a class to see what it needs\. Drag it to move it\.)$/);
   await page.reload();
   await page.waitForFunction(() => window.__t);
   await expect(card).toBeHidden();
@@ -45,7 +47,6 @@ test('the welcome card gives two ways in and a way to just look', async ({ page 
 test('the header keeps the everyday controls and puts the rest under More', async ({ page }) => {
   await openApp(page);
   await page.locator('#tour').getByRole('button', { name: 'Just look around' }).click();
-  await page.locator('#tour').getByRole('button', { name: 'Skip' }).click();
   const more = page.locator('#morebtn'), menu = page.locator('#more');
 
   // On screen: the plan, its status, search, the two views, lines, tiers, Build, Optimize and More.
@@ -55,7 +56,10 @@ test('the header keeps the everyday controls and puts the rest under More', asyn
 
   await more.click();
   await expect(more).toHaveAttribute('aria-expanded', 'true');
-  await expect(menu.getByRole('button')).toHaveText([/^GPA/, /^Classes/, /^Minors/, /^Work/, /^Set up/, /^How it works/]);
+  // Changed on purpose on December 24, 2026, with the cut list (1): GPA was the first row. It stays out of More until the plan has a finished semester or a saved grade, and this plan is new.
+  await expect(menu.getByRole('button')).toHaveText([/^Classes/, /^Minors/, /^Work/, /^How it works/, 'Auto', 'Light', 'Dark']);
+  // The last three are the light or dark choice, which tests/paths/look.spec.js covers.
+  // Set up is not here any more. It is in the list under the plan name, which tests/paths/plans.spec.js covers.
 
   // Picking one opens it and puts the menu away.
   await menu.getByRole('button', { name: /^Classes/ }).click();
@@ -74,10 +78,14 @@ test('the header keeps the everyday controls and puts the rest under More', asyn
   // It works from the keyboard. Enter on More opens it and Tab walks into it.
   await more.focus();
   await page.keyboard.press('Enter');
+  // Changed on purpose on December 24, 2026, with the cut list (1): the first row was GPA. A plan with no finished semester and no grade has no GPA row,
+  // so Tab lands on Classes. Classes is the card that is open, so one more Tab goes on to Minors and Enter opens that.
   await page.keyboard.press('Tab');
-  await expect(page.locator('#gpa')).toBeFocused();
+  await expect(page.locator('#classes')).toBeFocused();
+  await page.keyboard.press('Tab');
+  await expect(page.locator('#minors')).toBeFocused();
   await page.keyboard.press('Enter');
-  await expect(page.getByRole('heading', { name: 'GPA', exact: true })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Minors', exact: true })).toBeVisible();
 });
 
 test('a class tile keeps one face, so its words never swap when a panel opens', async ({ page }) => {
@@ -97,7 +105,6 @@ test('a class tile keeps one face, so its words never swap when a panel opens', 
   expect(await face(), 'flat view').toEqual(atRest);
   await page.getByRole('button', { name: 'Stack', exact: true }).click();
   await page.locator('#tour').getByRole('button', { name: 'Just look around' }).click();
-  await page.locator('#tour').getByRole('button', { name: 'Skip' }).click();
   await page.getByRole('button', { name: 'Build', exact: true }).click();
   expect(await face(), 'building').toEqual(atRest);
 });

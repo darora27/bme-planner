@@ -1,0 +1,98 @@
+/* The look of the board page. It is its own page, so nothing here touches the planner, and nothing in the planner is loaded here.
+   The font and the colors are the planner's own. The line that starts with :root is copied from app/style.css letter for letter,
+   and tests/test-board.js fails if the two ever differ, so the board page cannot drift away from the look he approved. */
+@font-face{font-family:Archivo;font-style:normal;font-weight:400 800;font-display:swap;src:url(/vendor/archivo-vietnamese.woff2) format('woff2');unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB}
+@font-face{font-family:Archivo;font-style:normal;font-weight:400 800;font-display:swap;src:url(/vendor/archivo-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Archivo;font-style:normal;font-weight:400 800;font-display:swap;src:url(/vendor/archivo-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+:root{color-scheme:light dark;--bg:light-dark(#eceded,#151617);--bg2:light-dark(#fafafa,#242628);--ink:light-dark(#1d1f21,#f1f1ef);--soft:light-dark(#5c6165,#adb1b4);--line:light-dark(#d5d7d7,#3d4043);--card:light-dark(#fffffff5,#1e2022f5);--hov:light-dark(#eeefef,#2c2f32);--blue:light-dark(#1f56d8,#8fb2ff);--co:light-dark(#7b3fd4,#c9a2ff);--green:light-dark(#0b7a48,#5fd6a0);--red:light-dark(#b3202d,#ff8f8f);--warn:light-dark(#b85c00,#ffb866);--sh:0 1px 2px #1a142414,0 10px 30px #1a14241f;--rail:44px}
+* { box-sizing: border-box; min-width: 0; }
+[hidden] { display: none !important; }
+html { height: 100%; }
+body.bd { margin: 0; min-height: 100%; color: var(--ink); background: var(--bg); font: 16px/1.4 Archivo, Arial, sans-serif; }
+/* :where() keeps this reset weak, so a class further down that gives a paragraph its own space wins. */
+.bd :where(h1, h2, h3, p, ul) { margin: 0; padding: 0; }
+.bd ul { list-style: none; }
+
+/* the bar at the top, and the page under it */
+.bd-top { display: flex; align-items: center; gap: 12px; padding: 14px 22px; border-bottom: 1px solid var(--line); background: var(--bg2); font-size: 14px; color: var(--soft); }
+.bd-top b { color: var(--ink); font-size: 16px; font-weight: 620; white-space: nowrap; }
+.bd-pill { border: 1px solid var(--line); border-radius: 999px; padding: 3px 10px; font-size: 13px; color: var(--soft); white-space: nowrap; }
+.bd-sp { flex: 1; }
+.bd-main { max-width: 760px; margin: 0 auto; padding: 22px 22px 60px; outline: none; }
+.bd-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; margin: 0 0 14px; }
+.bd-head h1 { font-size: 20px; font-weight: 620; }
+.bd-head span { color: var(--soft); font-size: 14px; }
+.bd-back { margin: 0 0 14px; }
+.bd-s { color: var(--soft); font-size: 14px; }
+.bd-h { font-size: 13px; color: var(--soft); margin: 18px 0 2px; letter-spacing: .02em; text-transform: uppercase; }
+.bd-gap { margin: 0 0 12px !important; }
+.bd-big { font-size: 16px; }
+.bd-b { font-size: 14px; font-weight: 600; }
+.bd-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* buttons, links and boxes to type in */
+.bd button, .bd input, .bd select { font: inherit; color: inherit; }
+.bd-btn { border: 1px solid var(--line); background: var(--bg2); border-radius: 9px; padding: 8px 14px; font-size: 14px; font-weight: 600; cursor: pointer; }
+.bd-btn:hover { background: var(--hov); }
+.bd-btn.bd-go { background: var(--blue); border-color: var(--blue); color: var(--bg2); }
+.bd-btn.bd-go:hover { filter: brightness(1.08); }
+.bd-btn[disabled] { opacity: .55; cursor: default; }
+.bd .bd-lnk { border: 0; background: none; padding: 0; color: var(--blue); font-size: 14px; cursor: pointer; white-space: nowrap; }
+.bd-lnk:hover { text-decoration: underline; }
+.bd-in { border: 1px solid var(--line); border-radius: 8px; padding: 7px 10px; background: var(--card); font-size: 14px; width: 100%; }
+.bd-in.bd-sm { width: 64px; text-align: center; }
+.bd-in.bd-md { width: 190px; }
+.bd :focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+/* the page itself takes the focus when a screen changes, so a screen reader starts at the top. It needs no ring. */
+.bd .bd-main:focus-visible { outline: none; }
+
+/* a list of rows: the first screen, the classes, the notes */
+.bd-row { display: flex; align-items: center; gap: 12px; padding: 11px 0; border-top: 1px solid var(--line); font-size: 15px; width: 100%; text-align: left; }
+.bd-rows > .bd-row:first-child { border-top: 0; }
+.bd-row b { font-weight: 600; width: 132px; flex: none; }
+.bd-row span { color: var(--soft); font-size: 14px; flex: 1; }
+.bd-row i, .bd-row small { font-style: normal; color: var(--soft); font-size: 14px; flex: none; }
+.bd-wide .bd-row b { width: 176px; }
+button.bd-row { border-width: 1px 0 0; border-style: solid; border-color: var(--line); background: none; cursor: pointer; border-radius: 0; }
+button.bd-row:hover { background: var(--hov); }
+button.bd-row i { color: var(--blue); }
+.bd-row em { font-style: normal; color: var(--green); font-size: 13px; flex: none; }
+.bd-wait { display: flex; align-items: center; gap: 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); padding: 10px 14px; margin: 0 0 16px; font-size: 15px; }
+
+/* a form: a name on the left, what to type on the right */
+.bd-form { display: grid; grid-template-columns: 190px 1fr; gap: 10px 14px; align-items: center; font-size: 14px; }
+.bd-form > label, .bd-form > .bd-lab { color: var(--soft); }
+.bd-chips { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.bd-chip { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--line); border-radius: 999px; padding: 3px 6px 3px 10px; font-size: 13px; background: var(--card); }
+.bd-chip.bd-new { border-color: var(--green); color: var(--green); }
+.bd-chip button { border: 0; background: none; padding: 0 4px; cursor: pointer; color: var(--soft); font-size: 15px; line-height: 1; }
+.bd-add { display: inline-flex; gap: 6px; align-items: center; }
+.bd-add .bd-in { width: 128px; padding: 4px 9px; font-size: 13px; border-style: dashed; border-radius: 999px; }
+.bd-pick { display: inline-flex; border: 1px solid var(--line); border-radius: 9px; overflow: hidden; }
+.bd-pick button { border: 0; background: var(--card); padding: 6px 12px; font-size: 14px; cursor: pointer; }
+.bd-pick button + button { border-left: 1px solid var(--line); }
+.bd-pick button[aria-pressed=true] { background: var(--ink); color: var(--bg2); }
+.bd-foot { display: flex; gap: 10px; align-items: center; margin-top: 18px; }
+.bd-bul { display: grid; gap: 6px; }
+.bd-bul div { display: flex; gap: 10px; align-items: center; }
+.bd-bul .bd-lnk { flex: none; }
+.bd-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.bd-table th { text-align: left; font-weight: 500; color: var(--soft); font-size: 13px; padding: 6px 8px 6px 0; }
+.bd-table td { border-top: 1px solid var(--line); padding: 5px 8px 5px 0; }
+.bd-table select { border: 1px solid var(--line); border-radius: 8px; background: var(--card); padding: 4px 6px; }
+
+/* the review, and what a save says afterwards */
+.bd-chg { border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; background: var(--card); font-size: 15px; margin: 0 0 8px; }
+.bd-fixed { font-size: 14px; padding: 7px 0; color: var(--soft); }
+.bd-chg small { display: block; color: var(--soft); font-size: 13px; margin-top: 3px; }
+.bd-ok { color: var(--green); font-size: 14px; margin: 5px 0; }
+.bd-no { color: var(--red); font-size: 14px; margin: 5px 0; }
+/* Something the page still needs from the person. The words are in the ink color so they read on both backgrounds. The line beside them carries the color. */
+.bd-need { color: var(--ink); font-size: 14px; margin: 6px 0; padding-left: 10px; border-left: 3px solid var(--warn); }
+.bd-note { border-top: 1px solid var(--line); margin-top: 14px; padding-top: 10px; color: var(--soft); font-size: 14px; }
+.bd-why { color: var(--soft); font-size: 14px; margin: 0 0 10px 20px; }
+.bd-why li { margin: 2px 0; }
+.bd-pre { font: 12px/1.45 ui-monospace, Menlo, monospace; white-space: pre-wrap; background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; margin: 4px 0 10px; color: var(--soft); }
+
+/* a narrow window: a form is one column, and the two things that only repeat what is said elsewhere step aside */
+@media (max-width: 620px) { .bd-form { grid-template-columns: 1fr; gap: 4px 0; } .bd-form > label, .bd-form > .bd-lab { margin-top: 8px; } .bd-row b { width: 104px; } .bd-here, .bd-nm { display: none; } .bd-table td, .bd-table th { padding-right: 4px; } }

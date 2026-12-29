@@ -1,6 +1,6 @@
 # How the planner gets online
 
-Written December 21, 2026. Nothing here has run against the real Cloudflare account yet. The first real publish is the test of this page, so fix the page if a step turns out different.
+Written December 21, 2026. The first publish was on December 22, 2026 and the steps below worked as written, with the two notes added under GitHub. Fix the page if a step ever turns out different.
 
 ## The whole thing in four lines
 
@@ -17,20 +17,20 @@ Fill this in and keep it current. It is the first thing the next owner needs.
 
 | Thing | Where | Owner today |
 |---|---|---|
-| The code and its history | GitHub repository `bme-planner` | (your GitHub name) |
-| The published site | Cloudflare, a Worker named `bme-planner` | (the email on the Cloudflare account) |
-| The address students use | A free `workers.dev` address for testing. No permanent address yet | |
+| The code and its history | GitHub repository `darora27/bme-planner`, public | Devan, GitHub name `darora27` |
+| The published site | Cloudflare, a Worker named `bme-planner` | Devan's personal Cloudflare account |
+| The address students use | `https://bme-planner.devanjarora.workers.dev`, the free address, for testing. No permanent address yet | Comes with the Cloudflare account |
 
 A Worker is Cloudflare's word for one published project. This one holds files only and runs no code of its own.
 
 ## Setting it up, once
 
+Done on December 22, 2026. Kept for whoever sets it up again under another account.
+
 ### 1. GitHub
 
 In Terminal, from the project folder:
 
-    mv test.yml.new .github/workflows/test.yml     # the version that also runs the browser tests
-    rm -rf tests/vendor tests/browser/__pycache__  # old copies of the libraries, which now live in app/vendor, and a leftover cache folder
     git init -b main
     git add .
     git status                                     # read the list before going on
@@ -38,12 +38,14 @@ In Terminal, from the project folder:
 
 `git status` should not list `node_modules`, `backups`, any `.png` or any `.pdf`. Those are kept out by `.gitignore`. If a transcript or anything personal shows up in the list, stop and remove it first.
 
+Two things came up the first time. Git would not commit until it knew a name and an email, which is `git config --global user.name "Your Name"` and `git config --global user.email "you@example.com"`, once per computer. That email shows in the public history, and GitHub offers a private one under Settings, Emails. And GitHub does not take an account password from Terminal, so the push needs a sign in through the GitHub Desktop app or `gh auth login`.
+
 Then make an empty public repository named `bme-planner` on github.com, with no README and no license because both are already here, and push:
 
     git remote add origin https://github.com/YOUR-NAME/bme-planner.git
     git push -u origin main
 
-Open the repository's Actions tab and watch the first run. The browser tests have only ever run on one Linux machine with Chrome, so this run is the first proof they pass on GitHub.
+Open the repository's Actions tab and watch the first run. The first run on GitHub was on December 22, 2026. The rule tests passed and 83 of the 85 browser tests passed. The other two were tests that read the page a moment too soon on GitHub's faster machine, and both were changed that day to wait for the page. See "First publish" in HISTORY.md.
 
 ### 2. Cloudflare
 
@@ -140,7 +142,6 @@ These are in step 5 of `HANDOFF.md` and were left out on purpose to keep the fir
 - Opening with no internet on a second visit (a service worker). It also makes it easy to leave students stuck on an old version, so it wants care.
 - Error reports. Any service for this is another site, so it needs a decision about rule 3 first.
 - A "Something is wrong with this class" link. It needs somewhere to send people.
-- A tab icon. Browsers ask for `/favicon.ico` and get nothing.
 - The load test. Hosting like this does not slow down with more visitors, but nobody has measured it.
 
 ## Handing it over

@@ -8,7 +8,8 @@ test('dragging a class to another semester moves it and nothing else', async ({ 
 
   await dragClass(page, 'APPH 1040', 3);
 
-  await expect(page.locator('#toast')).toHaveText('APPH 1040 moved to semester 3.');
+  // Changed on purpose on December 25, 2026, with the cut list (32): this message is read out by a screen reader and no longer shown, so the test reads the line it is read from.
+  await expect(page.locator('#said')).toHaveText('APPH 1040 moved to semester 3.');
   const after = (await plan(page)).sem;
   expect(after).toEqual({ ...before, 'APPH 1040': 3 }); // when something moves, everything else holds still
   await expect(header(page).status).toHaveText('Prereqs all set');
@@ -71,26 +72,22 @@ test('a class can be found, moved and put back with the keyboard alone', async (
 
   // With a class picked, a number key sends it to that semester.
   await page.keyboard.press('3');
-  await expect(page.locator('#toast')).toHaveText('APPH 1040 moved to semester 3.');
+  // Changed on purpose on December 25, 2026, with the cut list (32): this message is read out by a screen reader and no longer shown, so the test reads the line it is read from.
+  await expect(page.locator('#said')).toHaveText('APPH 1040 moved to semester 3.');
   expect((await plan(page)).sem['APPH 1040']).toBe(3);
 
-  // Move it, in the card, can be reached with Tab and opened with Enter. Its list says where the class works.
+  // The row along the bottom can be reached with Tab. Each box says where the class works, and Enter on one moves the class there.
   await settle(page);
-  const row = page.locator('#side summary', { hasText: 'Move it' });
-  for (let i = 0; i < 40 && !(await row.evaluate(b => b === document.activeElement)); i++) await page.keyboard.press('Tab');
-  await expect(row).toBeFocused();
+  const four = page.locator('#rail button[data-t="4"]');
+  await expect(page.locator('#rail button[data-t="3"]')).toHaveAccessibleName(/^Semester 3, .*, here now$/);
+  await expect(four).toHaveAccessibleName(/^Semester 4, .*, works$/);
+  for (let i = 0; i < 60 && !(await four.evaluate(b => b === document.activeElement)); i++) await page.keyboard.press('Tab');
+  await expect(four).toBeFocused();
   await page.keyboard.press('Enter');
-  const to = page.locator('#mv');
-  await expect(to).toBeVisible();
-  await expect(to.locator('option:checked')).toHaveText('Semester 3, here now');
-  await expect(to.locator('option[value="4"]')).toHaveText('Semester 4, works');
-  await page.keyboard.press('Tab');
-  await expect(to).toBeFocused();
-  await page.keyboard.press('ArrowDown'); // the next one down the list is semester 4
-  await expect(page.locator('#toast')).toHaveText('APPH 1040 moved to semester 4.');
+  await expect(page.locator('#said')).toHaveText('APPH 1040 moved to semester 4.');
   expect((await plan(page)).sem['APPH 1040']).toBe(4);
-  await expect(to, 'the keyboard stays on the list after the move').toBeFocused();
-  await expect(to.locator('option:checked')).toHaveText('Semester 4, here now');
+  await expect(four, 'the keyboard stays on the box after the move').toBeFocused();
+  await expect(four).toHaveAccessibleName(/^Semester 4, .*, here now$/);
 
   // Escape closes the card.
   await page.keyboard.press('Escape');

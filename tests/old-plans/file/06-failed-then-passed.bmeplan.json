@@ -1,0 +1,278 @@
+{
+ "app": "bme-planner",
+ "version": 1,
+ "saved": "2026-12-23",
+ "name": "My plan",
+ "plan": {
+  "rules": {},
+  "work": [],
+  "sem": {
+   "BMED 1000": 1,
+   "CHEM 1211K": 1,
+   "MATH 1551": 0,
+   "MATH 1553": 1,
+   "ENGL 1101": 1,
+   "Poli Sci/US Hist": 6,
+   "CS 1301/1371": 2,
+   "PHYS 2211": 2,
+   "MATH 1552": 2,
+   "APPH 1040": 6,
+   "ENGL 1102": 2,
+   "BMED 2110": 4,
+   "CHEM 1315": 3,
+   "COE 2001": 3,
+   "MATH 2551": 3,
+   "Social Science 1": 4,
+   "BMED 2250": 3,
+   "BMED 3600": 5,
+   "PHYS 2212": 4,
+   "MATH 2552": 4,
+   "Humanities 1": 6,
+   "BMED 2310": 5,
+   "BMED 3100": 6,
+   "ECE 3710": 5,
+   "BMED 2400": 5,
+   "Social Science 2": 6,
+   "Breadth Elective 1": 7,
+   "BMED 3310": 7,
+   "BMED 3410": 7,
+   "BMED 3610": 6,
+   "MSE 2001": 7,
+   "Humanities 2": 7,
+   "Breadth Elective 2": 8,
+   "BMED 3520": 8,
+   "BMED 3110": 8,
+   "ECE 3741": 7,
+   "Depth Elective 1": 8,
+   "Breadth Elective 3": 8,
+   "Breadth Elective 4": 9,
+   "BMED 4602/4723": 9,
+   "BMED 4000": 8,
+   "Depth Elective 2": 9,
+   "Depth Elective 3": 9,
+   "Breadth Elective 5": 9,
+   "Social Science 3": 3
+  },
+  "pick": {
+   "Social Science 3": "PSYC 1101",
+   "Social Science 1": "HTS 2080"
+  },
+  "extra": [],
+  "minors": [],
+  "tags": {},
+  "prog": "bme",
+  "start": 2024,
+  "now": 5,
+  "end": 9,
+  "first": "F",
+  "pre": false,
+  "live": true,
+  "free": false,
+  "back": {},
+  "custom": {},
+  "hist": [
+   {
+    "id": "h0",
+    "code": "MATH 1552",
+    "title": "Some Title",
+    "hrs": 4,
+    "t": 1,
+    "why": "F"
+   }
+  ],
+  "out": {},
+  "real": {
+   "BMED 1000": 1,
+   "CHEM 1211K": 1,
+   "MATH 1553": 1,
+   "ENGL 1101": 1,
+   "CS 1301/1371": 2,
+   "PHYS 2211": 2,
+   "MATH 1552": 2,
+   "ENGL 1102": 2,
+   "BMED 2110": 4,
+   "CHEM 1315": 3,
+   "COE 2001": 3,
+   "MATH 2551": 3,
+   "Social Science 1": 4,
+   "BMED 2250": 3,
+   "BMED 3600": 5,
+   "PHYS 2212": 4,
+   "MATH 2552": 4,
+   "BMED 2310": 5,
+   "ECE 3710": 5,
+   "BMED 2400": 5,
+   "Social Science 3": 3
+  },
+  "dup": {},
+  "sug": {},
+  "row": null,
+  "pref": null,
+  "cred": null,
+  "grades": {
+   "CHEM 1211K": {
+    "c": "CHEM 1211K",
+    "p": [
+     [
+      "B",
+      4
+     ]
+    ]
+   },
+   "ENGL 1101": {
+    "c": "ENGL 1101",
+    "p": [
+     [
+      "A",
+      3
+     ]
+    ]
+   },
+   "BMED 1000": {
+    "c": "BMED 1000",
+    "p": [
+     [
+      "A",
+      1
+     ]
+    ]
+   },
+   "MATH 1553": {
+    "c": "MATH 1553",
+    "p": [
+     [
+      "B",
+      2
+     ]
+    ]
+   },
+   "MATH 1552": {
+    "c": "MATH 1552",
+    "p": [
+     [
+      "C",
+      4
+     ]
+    ]
+   },
+   "PHYS 2211": {
+    "c": "PHYS 2211",
+    "p": [
+     [
+      "B",
+      4
+     ]
+    ]
+   },
+   "CS 1301/1371": {
+    "c": "CS 1301/1371",
+    "p": [
+     [
+      "B",
+      3
+     ]
+    ]
+   },
+   "ENGL 1102": {
+    "c": "ENGL 1102",
+    "p": [
+     [
+      "A",
+      3
+     ]
+    ]
+   },
+   "CHEM 1315": {
+    "c": "CHEM 1315",
+    "p": [
+     [
+      "B",
+      3
+     ]
+    ]
+   },
+   "BMED 2250": {
+    "c": "BMED 2250",
+    "p": [
+     [
+      "A",
+      3
+     ]
+    ]
+   },
+   "MATH 2551": {
+    "c": "MATH 2551",
+    "p": [
+     [
+      "C",
+      4
+     ]
+    ]
+   },
+   "COE 2001": {
+    "c": "COE 2001",
+    "p": [
+     [
+      "B",
+      2
+     ]
+    ]
+   },
+   "Social Science 3": {
+    "c": "PSYC 1101",
+    "p": [
+     [
+      "A",
+      3
+     ]
+    ]
+   },
+   "PHYS 2212": {
+    "c": "PHYS 2212",
+    "p": [
+     [
+      "D",
+      4
+     ]
+    ]
+   },
+   "BMED 2110": {
+    "c": "BMED 2110",
+    "p": [
+     [
+      "C",
+      3
+     ]
+    ]
+   },
+   "MATH 2552": {
+    "c": "MATH 2552",
+    "p": [
+     [
+      "B",
+      4
+     ]
+    ]
+   },
+   "Social Science 1": {
+    "c": "HTS 2080",
+    "p": [
+     [
+      "A",
+      3
+     ]
+    ]
+   },
+   "h0": {
+    "c": "MATH 1552",
+    "p": [
+     [
+      "F",
+      4
+     ]
+    ]
+   }
+  },
+  "base": null
+ }
+}

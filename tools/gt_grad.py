@@ -71,9 +71,9 @@ bmems={'key':'bmems','name':"Biomedical Engineering master's",'short':'BME maste
  'pools':{'bio':of('B'),'data':of('D'),'eng':of('E'),'grad':every},'areas':[{'key':'mech','name':'Biomechanics','c':F1},{'key':'img','name':'Biomedical imaging','c':F2},{'key':'cell','name':'Cells, tissue and biomaterials','c':F3},{'key':'neuro','name':'Neuroengineering','c':F4}],
  'kinds':{'focus':['Focus Area','Focus area'],'bio':['Bioscience','Bioscience'],'data':['Data Science','Data science'],'eng':['Engineering','Engineering'],'grad':['Elective','Elective']},
  'hint':{'Foc':'A class in your focus area','Bio':'One approved bioscience class','Dat':'One approved data science class','Eng':'One approved engineering class','Ele':'Any approved graduate class'},
- 'blank':{'focus':'You take three classes in one focus area. You can change the area in Set up.','bio':'One class from the approved bioscience list.','data':'One class from the approved data science list.','eng':'One class from the approved engineering list.','grad':'Graduate classes from engineering, science or computing. Your program has to approve them.'},
+ 'blank':{'focus':'You take three classes in one focus area. You can change the area in Set up.','grad':'Graduate classes from engineering, science or computing. Your program has to approve them.'},
  'fam':{'body':'Bioscience','comp':'Data science','tech':'Engineering','design':'Focus area','breadth':'Electives'},
- 'ask':'It is 30 hours, all classes and no thesis. You pick a focus area, then one class each in bioscience, data science and engineering, and four electives.','go':'Fill it in for me',
+ 'ask':'You pick a focus area, then one class each in bioscience, data science and engineering, and four electives.','go':'Fill it in for me',
  'setup':'Every class here is a choice. Summer has few graduate BME classes, so the summer spots lean on signals, controls and statistics.',
  'browse':'From the approved lists, plus a few classes from computing and statistics that can work as electives.',
  'source':'From the Georgia Tech catalog and the 2025 to 2026 masters handbook, read December 2026. This is the version without a thesis. Electives need approval from the program.','url':'https://catalog.gatech.edu/programs/biomedical-engineering-ms'}
@@ -81,9 +81,9 @@ msa={'key':'msa','name':"Analytics master's, business track",'short':'Analytics 
  'required':[need('CSE 6040','comp',1),need('ISYE 6501','tech',1),need('MGT 8803','soc',1,(),'MGT 8803 is a shared number, so pick the section called Introduction to Business for Analytics. MGT 6201 or MGT 6753 can also count.'),slot('Statistics 1','body',1),slot('Operations Research','design',1),need('CSE 6242','comp',2),need('MGT 6203','soc',2),slot('Statistics 2','body',2),slot('Business Elective 1','breadth',2),slot('Business Elective 2','breadth',2),need('MGT 6748','eng',2.5,('CSE 6242','MGT 6203'),'CSE 6748 and ISYE 6748 are the same practicum.')],
  'pools':{'stat':of('S'),'or':of('O'),'biz':of('Z')},'kinds':{'stat':['Statistics','Statistics'],'or':['Operations Research','Operations research'],'biz':['Business Elective','Business elective']},
  'hint':{'Sta':'One approved statistics class','Ope':'One approved operations research class','Bus':'One approved business analytics class'},
- 'blank':{'stat':'A class from the approved statistics and machine learning list. You need two.','or':'One class from the approved operations research list.','biz':'A business analytics class. The track asks for three, and MGT 6203 is one of them.'},
+ 'blank':{'stat':'A class from the approved statistics and machine learning list. You need two.','biz':'A business analytics class. The track asks for three, and MGT 6203 is one of them.'},
  'fam':{'comp':'Computing','tech':'Modeling','soc':'Business core','body':'Statistics','design':'Operations research','breadth':'Business electives','eng':'Practicum'},
- 'ask':'It is 36 hours over a fall, a spring and a summer. Six classes are set. You choose two in statistics, one in operations research and two in business.','go':'Pick five for me',
+ 'ask':'Six classes are set. You choose two in statistics, one in operations research and two in business.','go':'Pick five for me',
  'setup':'The practicum comes last. You need seven classes done first, with CSE 6242 and MGT 6203 among them.',
  'browse':'From the approved lists for the business track.',
  'source':'From the Georgia Tech catalog and the analytics program site, read December 2026. Confirm with the program office.','url':'https://catalog.gatech.edu/programs/analytics-ms'}

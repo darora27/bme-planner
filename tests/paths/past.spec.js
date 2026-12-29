@@ -15,8 +15,10 @@ const { SOPHOMORE } = require('./made-up');
 
 async function uploadSophomore(page) {
   await openApp(page);
+  // "I already go to Tech" opens a small screen with two ways in, and the first one opens the file picker.
+  await page.locator('#tour').getByRole('button', { name: 'I already go to Tech' }).click();
   const picker = page.waitForEvent('filechooser');
-  await page.locator('#tour').getByRole('button', { name: 'Upload' }).click();
+  await page.locator('#tour').getByRole('button', { name: 'Upload my transcript' }).click();
   await (await picker).setFiles({ name: 'made-up-transcript.txt', mimeType: 'text/plain', buffer: Buffer.from(SOPHOMORE) });
   await page.getByRole('button', { name: 'Build my panels' }).click();
   await page.getByRole('button', { name: 'Decide later' }).click();
@@ -50,17 +52,22 @@ test('the past starts locked, unlocks to try a what if, and locks back to what r
   await expect(toast(page)).toContainText('You took BMED 1000 in Fall 2025, so it stays there.');
   expect(await classesIn(page, 1)).toContain('BMED 1000');
 
-  // The message offers to unlock, and so does the class card.
+  // The message offers to unlock. With the class picked, every other box along the bottom is red and says it stays put,
+  // and pressing one brings the same message with the same offer.
   await expect(toast(page).getByRole('button', { name: 'Unlock everything' })).toBeVisible();
   await pick(page, 'BMED 1000');
-  const moveIt = await openPart(page, 'Move it');
-  await expect(moveIt).toContainText('This came from your transcript, so it stays put.');
-  await moveIt.getByRole('button', { name: 'Unlock everything' }).click();
+  await expect(page.locator('#rail .ok')).toHaveCount(0);
+  await expect(page.locator('#rail button[data-t="2"]')).toHaveClass(/\bno\b/);
+  await expect(page.locator('#rail button[data-t="2"]')).toHaveAccessibleName(/, stays put$/);
+  await page.locator('#rail button[data-t="2"]').click();
+  await expect(toast(page)).toContainText('You took BMED 1000 in Fall 2025, so it stays there.');
+  expect(await classesIn(page, 1)).toContain('BMED 1000');
+  await toast(page).getByRole('button', { name: 'Unlock everything' }).click();
 
   await expect(lock(page)).toHaveAttribute('aria-pressed', 'true');
   await expect(lock(page)).toHaveAttribute('aria-label', 'Everything is unlocked. Press to lock your transcript classes back in place.');
   expect(await bar(), 'the padlock is drawn open').not.toBe(shut);
-  await expect(toast(page)).toContainText('Unlocked. Any class can move anywhere now, even ones you have taken or are in.');
+  await expect(toast(page)).toContainText('Unlocked. Any class can go anywhere now.');
 
   // Unlocked. The same drag now works, and nothing else moved.
   const others = async () => (await page.evaluate(() => window.__t.m().cs.filter(c => c.id !== 'BMED 1000').map(c => c.id + '@' + c.t))).sort();
@@ -78,7 +85,8 @@ test('the past starts locked, unlocks to try a what if, and locks back to what r
   await expect(page.locator('#side')).not.toContainText('You took it in Spring 2026');
   // The semester card marks it too, and so does the plan copied as text.
   await page.evaluate(() => window.__t.go({ sel: null, side: null, focus: 2 }));
-  await expect(page.locator('#side .list')).toContainText(/BMED 1000.*1 hr, what if/);
+  // The first list on the card is the classes in the semester. A second one, further down, holds the classes that could move up into it.
+  await expect(page.locator('#side .list').first()).toContainText(/BMED 1000.*1 hr, what if/);
   await page.keyboard.press('Escape');
 
   // A finished class can go to a semester that has not happened yet. Nothing about the calendar holds it, and nothing about the order of classes either.
@@ -97,9 +105,10 @@ test('the past starts locked, unlocks to try a what if, and locks back to what r
 
   // While a class is dragged, each panel still says the truth about that spot. Unlocked changes what stops a move, not what the app says about it.
   await pick(page, 'ENGL 1102');
-  const list = await (await openPart(page, 'Move it')).locator('#mv option').allTextContents();
-  expect(list.find(o => o.startsWith('Semester 1,')), 'the Move it list still says semester 1 is too early for ENGL 1102').toBe('Semester 1, too early');
-  expect(list.find(o => o.startsWith('Semester 3,')), 'and that semester 3 works').toBe('Semester 3, works');
+  await expect(page.locator('#rail button[data-t="1"]'), 'the row still says semester 1 is too early for ENGL 1102').toHaveAccessibleName(/, too early$/);
+  await expect(page.locator('#rail button[data-t="1"]'), 'and draws it red').toHaveClass(/\bno\b/);
+  await expect(page.locator('#rail button[data-t="3"]'), 'and that semester 3 works').toHaveAccessibleName(/, works$/);
+  await expect(page.locator('#rail button[data-t="3"]'), 'in green').toHaveClass(/\bok\b/);
   await page.keyboard.press('Escape');
 
   // The same going the other way. ENGL 1102 needs ENGL 1101 first, and it can still be put beside it. The app says so and offers to undo.
@@ -234,6 +243,7 @@ test('unlocked, a class that is not on the transcript can go into a semester tha
   await page.evaluate(([id, t]) => window.__t.move(id, t), [later, from + 1]);
   expect((await plan(page)).back).toEqual({});
   await lock(page).click();
-  await expect(toast(page)).toContainText('Locked.');
+  // Changed on purpose on December 25, 2026, with the cut list (32): this message is read out by a screen reader and no longer shown, so the test reads the line it is read from.
+  await expect(page.locator('#said')).toHaveText('Locked.');
   expect(await classesIn(page, from + 1), `${code} stays where the student put it`).toContain(later);
 });

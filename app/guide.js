@@ -2,44 +2,30 @@
 // size(Plan, cs, t, opt) -> {pts, level, word, why, fix}. suggest(Plan, Optimize, p, t) -> ids that keep the whole plan on track.
 // There is no public record of how Georgia Tech class combinations turn out. The scale is set against the 16 semesters in the two official BME four year plans (general and pre-health).
 const Guide = (() => {
-  // What the work is like. From the BME Student Advisory Board course guides (2018-19 and 2022-23), in our own words. h: 2 takes a lot of time outside class, 1 takes some. k: team project or lab.
-  const LIKE = {
-    'BMED 2110': {h: 2, d: 'Long homework sets every week, quizzes and two problem sessions. Start the homework early and do it with people.'},
-    'BMED 2250': {h: 1, k: 'team', d: 'One open ended team problem all semester, with reports and presentations. The meetings add up.'},
-    'BMED 2310': {h: 2, k: 'team', d: 'A team redesigns a medical device. CAD and take home work early, then mostly the project.'},
-    'BMED 2400': {h: 1, d: 'A midterm, a final and a project that runs all semester and counts for most of the grade.'},
-    'BMED 3100': {h: 1, d: 'A few big tests with a lot to memorize.'},
-    'BMED 3110': {h: 2, k: 'lab', d: 'Only 2 hours on paper, but experiments, data and reports spill outside the lab time.'},
-    'BMED 3310': {h: 2, d: 'Moves fast, with frequent homework and dense math. Work every problem you can find.'},
-    'BMED 3410': {h: 1, d: 'Regular quizzes and hard homework. The exams are what people struggle with.'},
-    'BMED 3520': {h: 1, d: 'Group homework every week, built around differential equations and simulations.'},
-    'BMED 3600': {h: 1, k: 'team', d: 'Exams that follow the lectures, a lot of papers to read, and a team paper.'},
-    'BMED 3610': {h: 1, k: 'lab', d: 'Cell culture in a small group. The hard part is finding lab time that works for everyone.'},
-    'BMED 4602': {h: 2, k: 'team', d: 'Capstone. Plan on 3 to 6 hours of team meetings a week on top of the building.'},
-    'BMED 4000': {h: 0, d: 'Short weekly reflections. Relaxed, but you have to show up.'},
-    'BMED 1000': {h: 0, d: 'Reflection and planning, no exams.'},
-    'BMED 4739': {h: 1, k: 'team', d: 'Robot math plus a robot your team builds mostly on its own.'},
-    'BMED 4500': {h: 1, k: 'lab', d: 'More than five hours of lab a week, with reports.'},
-    'BMED 4813': {h: 1, d: 'If it is the clinical observation section, expect two long hospital shifts a week.'},
-    'BMED 4751': {h: 1, d: 'Free response exams and a lot of material properties to memorize.'},
-    'CS 1331': {h: 2, d: 'A real step up from CS 1371. Upperclassmen say to keep the rest of that semester light.'},
-    // The ones below are not in that guide. Only the lab part of the course is used.
-    'CHEM 1211K': {h: 1, k: 'lab', d: 'Lecture plus a weekly lab.'}, 'CHEM 1212K': {h: 1, k: 'lab', d: 'Lecture plus a weekly lab.'}, 'PHYS 2211': {h: 1, k: 'lab', d: 'Lecture plus a weekly lab.'}, 'PHYS 2212': {h: 1, k: 'lab', d: 'Lecture plus a weekly lab.'}, 'CHEM 2380': {h: 1, k: 'lab', d: 'A lab class.'}, 'ECE 3741': {h: 0, k: 'lab', d: 'A one hour lab.'},
-  };
-  const like = code => LIKE[code] || (/^BMED (4602|4723)/.test(code) ? LIKE['BMED 4602'] : null), WORD = ['', 'Light', 'Normal', 'Heavy', 'Very heavy'];
-  const pts = (P, c) => c.hrs * ({1: 1.35, 2: 1.15, 3: 1}[P.tier(c.code)] || 1) + ((like(c.code) || {}).h || 0) * .8;
+  // What the work is like. The notes about a class (d), the guide each is from (g), how much time the class takes outside class (h) and whether it has a team project or a lab (k)
+  // are a record since December 28, 2026: data/2026/notes.json. `npm run data` writes app/notes.js from it, and that file is what is read here. The notes at the top of the record
+  // say where every number comes from. To change a note, change the record. Never change app/notes.js by hand.
+  const LIKE = typeof CLASS_NOTES !== 'undefined' ? CLASS_NOTES : require('./notes.js');
+  const like = code => LIKE[code] || (/^BMED (4602|4723)/.test(code) ? LIKE['BMED 4602'] : null), WORD = ['', 'Light', 'Moderate', 'Heavy', 'Very heavy'];
+  const pts = (P, c) => c.hrs * ({1: 1.35, 2: 1.15, 3: 1}[P.weigh(c.code)] || 1) + ((like(c.code) || {}).h || 0) * .8;
   const names = L => L.length < 2 ? L.join('') : L.slice(0, -1).join(', ') + ' and ' + L[L.length - 1];
-  const CUT = [17.6, 22.2, 24.6];
+  // Light, Moderate, Heavy go by hours. The owner, December 25, 2026: "a light semester is 12 and below, 13 to 15 is moderate and anything over 16 is heavy",
+  // and 16 itself is heavy (asked the same day). What is in the semester can still move it up one step, which he also chose: three classes from the hardest
+  // tier together, or two that take a lot of time. Four of the hardest, three that take a lot of time, or 20 hours make it Very heavy whatever the hours.
+  // Until that day the level came from points (pts below) against cut points taken from BME's own plan, and the middle word was Normal.
+  // How hard a class runs is P.weigh here, not the color (P.tier): see plan.js. The sentence about the hardest tier names every red class of the semester, so it agrees
+  // with the bars a student sees.
   function size(P, cs, t) {
-    const L = cs.filter(c => c.t === t && !c.gone), hrs = L.reduce((a, c) => a + c.hrs, 0), s = L.reduce((a, c) => a + pts(P, c), 0), hard = L.filter(c => P.tier(c.code) === 1), big = L.filter(c => (like(c.code) || {}).h === 2), team = L.filter(c => (like(c.code) || {}).k === 'team'), why = [];
-    let level = s < CUT[0] ? 1 : s <= CUT[1] ? 2 : s <= CUT[2] ? 3 : 4; const up = n => { level = Math.max(level, n); };
+    const L = cs.filter(c => c.t === t && !c.gone), hrs = L.reduce((a, c) => a + c.hrs, 0), s = L.reduce((a, c) => a + pts(P, c), 0), hard = L.filter(c => P.weigh(c.code) === 1), red = L.filter(c => P.tier(c.code) === 1), big = L.filter(c => (like(c.code) || {}).h === 2), team = L.filter(c => (like(c.code) || {}).k === 'team'), why = [];
+    const base = hrs <= 12 ? 1 : hrs <= 15 ? 2 : 3; let level = base; const up = n => { level = Math.max(level, n); };
     if (hrs > 18) { up(hrs > 19 ? 4 : 3); why.push(`${hrs} hours. Georgia Tech's own plans never go over 17.`); }
-    if (hard.length > 3) up(4); else if (hard.length > 2) up(3);
-    if (hard.length > 1) why.push(`${names(hard.map(c => c.code))} are all in the hardest tier.`.replace('are all', hard.length === 2 ? 'are both' : 'are all'));
-    if (big.length > 2) up(4); else if (big.length > 1) up(3);
+    if (hard.length > 2 || big.length > 1) up(Math.min(4, base + 1));
+    if (hard.length > 3) up(4);
+    if (hard.length > 1) why.push(`${names(red.map(c => c.code))} are all in the hardest tier.`.replace('are all', red.length === 2 ? 'are both' : 'are all'));
+    if (big.length > 2) up(4);
     if (big.length > 1) why.push(`${names(big.map(c => c.code))} ${big.length > 2 ? 'all' : 'both'} take a lot of time outside class.`);
     if (team.length > 1) why.push(`${names(team.map(c => c.code))} ${team.length > 2 ? 'all' : 'both'} have a team project to schedule around.`);
-    const top = L.slice().sort((a, b) => pts(P, b) - pts(P, a)).filter(c => P.tier(c.code) === 1 || (like(c.code) || {}).h === 2)[0];
+    const top = L.slice().sort((a, b) => pts(P, b) - pts(P, a)).filter(c => P.weigh(c.code) === 1 || (like(c.code) || {}).h === 2)[0];
     return {hrs, pts: s, level, word: WORD[level], why, hard, big, team, top};
   }
   // What to take in semester t so the rest still works. Uses the optimizer on the plan as it stands and reads off that semester.
@@ -75,7 +61,7 @@ const Guide = (() => {
   const some = L => L.length > 2 ? `${L[0]}, ${L[1]} and ${L.length - 2} more` : L.join(' and ');
   // The same thing in words a freshman knows. t is the semester the class is being offered for.
   function why(r, t) {
-    if (!r.next.length) return 'Nothing waits on it, so any semester works.';
+    if (!r.next.length) return 'Nothing waits on it.';
     const n = r.next.length, who = `${r.next[0]}${n > 1 ? ` and ${n - 1} more` : ''} ${n === 1 ? 'needs' : 'need'} it ${r.strict ? 'first' : 'by the same semester'}`;
     return t !== undefined && r.last <= Math.floor(t) ? `Take it now. ${who}, and any later you finish late.` : `${who}. It can wait until semester ${r.last}.`;
   }
@@ -94,7 +80,9 @@ const Guide = (() => {
     if (!r) return {to: next, stuck: true, was};
     const after = P.courses(r.p), now = Math.max(need, lastUsed(r.p)), at = Object.fromEntries(cs.map(x => [x.id, x.t]));
     const moves = r.ids.map(i => after.find(x => x.id === i)).filter(Boolean).sort((a, b) => a.t - b.t).map(x => ({id: x.id, code: x.code, from: at[x.id], to: x.t}));
-    const heavy = P.terms(r.p).filter(t => t % 1 === 0 && t >= c.t).map(t => ({t, a: size(P, after, t), b: size(P, cs, t)})).filter(x => x.a.level > 2 && x.a.level > x.b.level).map(x => ({t: x.t, word: x.a.word.toLowerCase()}));
+    // A semester the move makes very heavy, or one that is very heavy already and gets more hours. The second kind is said as "is already very heavy":
+    // with 16 hours as heavy, semester 2 of BME's own plan is very heavy as it stands, and a class that waits into it must not read as if nothing changes.
+    const heavy = P.terms(r.p).filter(t => t % 1 === 0 && t >= c.t).map(t => ({t, a: size(P, after, t), b: size(P, cs, t)})).filter(x => x.a.level > 3 && (x.a.level > x.b.level || x.a.hrs > x.b.hrs)).map(x => ({t: x.t, word: x.a.word.toLowerCase(), was: x.b.level > 3}));
     return {to: next, moves, heavy, late: now > fin ? P.termName(r.p, now) : null, was};
   }
   function waitText(w) {
@@ -102,9 +90,9 @@ const Guide = (() => {
     if (w.off) return `It has not been running in ${w.off}, so waiting could cost a full year.`;
     if (w.stuck) return 'There is no room to take it later.';
     if (w.late) return `If it waits until ${sem}, you finish in ${w.late} instead of ${w.was}.`;
-    if (!w.moves.length) return h ? `It can wait until ${sem}, but that would make semester ${h.t} ${h.word}.` : `It can wait until ${sem}. Nothing else has to move.`;
-    return `If it waits until ${sem}, ${some(w.moves.map(x => x.code))} ${w.moves.length === 1 ? 'moves' : 'move'} later too${h ? `, and semester ${h.t} would be ${h.word}` : ''}. You still finish in ${w.was}.`;
+    if (!w.moves.length) return h ? h.was ? `It can wait until ${sem}, but semester ${h.t} is already ${h.word}.` : `It can wait until ${sem}, but that would make semester ${h.t} ${h.word}.` : '';
+    return `If it waits until ${sem}, ${some(w.moves.map(x => x.code))} ${w.moves.length === 1 ? 'moves' : 'move'} later too${h ? `, and semester ${h.t} ${h.was ? 'is already' : 'would be'} ${h.word}` : ''}. You still finish in ${w.was}.`;
   }
-  return {fits, LIKE, like, pts, size, suggest, names, WORD, CUT, GROUPS, left, reason, why, short, wait, waitText};
+  return {fits, LIKE, like, pts, size, suggest, names, WORD, GROUPS, left, reason, why, short, wait, waitText};
 })();
 if (typeof module !== 'undefined') module.exports = Guide;

@@ -2,11 +2,13 @@
 // The transcript has the same shape as the ones in tests/test-transcript.js, which follow Georgia Tech's unofficial transcript.
 
 const SEASON = { F: 'Fall', S: 'Spring', U: 'Summer' };
-const row = ([code, hours, grade]) => `${code} Georgia Tech-Atlanta * US Some Title ${grade} ${hours}.000 0.00`;
+// A fourth part is the transcript's repeat mark, the letter after the quality points: I counts, A counts in the GPA and earns nothing, E is left out.
+const row = ([code, hours, grade, mark]) => `${code} Georgia Tech-Atlanta * US Some Title ${grade} ${hours}.000 0.00${mark ? ' ' + mark : ''}`;
 
 // ap: [[code, hours]]   terms: [[season, year, [[code, hours, grade]]]]   now: [season, year, [[code, hours]]]
-function transcript({ ap = [], terms = [], now }) {
-  const passed = terms.flatMap(t => t[2]).filter(c => !/^[WF]$/.test(c[2])).reduce((sum, c) => sum + c[1], 0);
+// earned: the hours the transcript's own total line gives, for a test where they are not the plain sum (a class passed twice earns its hours once).
+function transcript({ ap = [], terms = [], now, earned }) {
+  const passed = earned ?? terms.flatMap(t => t[2]).filter(c => !/^[WF]$/.test(c[2])).reduce((sum, c) => sum + c[1], 0);
   return 'Unofficial Academic Transcript Name Test Student Major and Department Biomedical Engineering, Dept/ Biomedical Engineering Minor '
     + ' TRANSFER CREDIT ACCEPTED BY INSTITUTION 202305: *Advanced Placement Subject Course Title Grade Credit Hours Quality Points R '
     + ap.map(([code, hours]) => `${code} Some Title T ${hours}.000 0.00`).join(' ')

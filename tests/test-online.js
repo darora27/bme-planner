@@ -3,7 +3,8 @@
 // 1. The page loads nothing from any other site. The 3D library, the font and the PDF reader are files in app/vendor.
 // 2. Those files are exact copies of published ones. A recorded fingerprint of each is in tests/vendor.lock.json.
 // 3. app/_headers tells the browser to block the page from contacting other sites, and nobody has loosened it.
-// 4. The only outside addresses left in the app are links a student clicks, and they all go to Georgia Tech.
+// 4. The only outside addresses left in the app are links a student clicks, and they all go to Georgia Tech. One more is the board's own mail,
+//    behind "Report a mistake", which opens the student's mail program and sends nothing.
 //
 // When a library is updated on purpose (app/vendor/README.md), run   node tests/test-online.js --accept
 const fs = require('fs'), path = require('path'), crypto = require('crypto'), A = require('assert');
@@ -57,6 +58,34 @@ for (const f of ours) for (const m of read(f).matchAll(/https?:\/\/([a-z0-9.-]+)
   A.ok(/(^|\.)gatech\.edu$/i.test(m[1]), `${f} mentions ${m[1]}. Every outside address in the planner should be a Georgia Tech page a student chooses to open. If this is one, add its site to this test. If the page loads it, it has to move into app/vendor.`);
 }
 
+// ---------- 4b. who made it, and the one address that is not a web page
+// The line in the bottom corner (the audit's Part 3 item 2, the owner's pick B): "Made by bmedSAB. Unofficial, not a Georgia Tech page. Classes
+// checked December 2026. Report a mistake". It was made by the board, so the owner's name is not on it. Reporting sends nothing by itself: the last
+// three words are a link that opens the student's own mail program, addressed to the board. The owner gave the address on December 29, 2026.
+// The same line is the foot of More, for a window with no free corner. Both have to say the same thing.
+{ const html = read('index.html'), MAIL = 'mailto:bmedsab.gt@gmail.com?subject=BME%20course%20planner', WORDS = 'Made by bmedSAB. Unofficial, not a Georgia Tech page. Classes checked December 2026. Report a mistake';
+  const inner = id => { const m = html.match(new RegExp(`<p id="${id}">(.*?)</p>`)); A.ok(m, `index.html has lost the line about who made the planner, #${id}.`); return m[1]; };
+  for (const id of ['by', 'by2']) {
+    A.strictEqual(inner(id).replace(/<br>/g, ' ').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim(), WORDS, `#${id} should read exactly as the owner wrote it.`);
+    A.ok(inner(id).endsWith(`<a href="${MAIL}">Report a mistake</a>`), `Report a mistake in #${id} should be a plain link to the board's mail and nothing else.`); }
+  const mails = ours.flatMap(f => [...read(f).matchAll(/mailto:[^"'\s<>)]*/g)].map(m => f + ' ' + m[0]));
+  A.deepStrictEqual(mails, ['index.html ' + MAIL, 'index.html ' + MAIL], 'The only mail link in the planner is Report a mistake, in the two places of index.html. The page never writes or sends mail itself.');
+  for (const f of ours) for (const m of read(f).matchAll(/[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[a-z]{2,}/g)) A.strictEqual(m[0], 'bmedsab.gt@gmail.com', `${f} holds a mail address, ${m[0]}. The only one on the page is the board's.`);
+  A.ok(!/<form\b/i.test(html), 'The page has no form to send. Reporting a mistake must not send anything by itself.');
+  for (const f of ['index.html', 'style.css']) A.ok(!/devan|arora/i.test(read(f)), `${f} names the owner. The planner was made by bmedSAB, and his name is not on it.`); }
+
 // ---------- the deploy command publishes app/ and nothing else
 const pkg = require('../package.json');
 A.ok(/ deploy \.\/app$/.test(pkg.scripts.deploy || ''), 'npm run deploy should publish ./app');
+
+// 5. Every file the page asks for by name is in the folder, and none of them is left out of what gets published.
+// .gitignore leaves out every .png, so that no screenshot is ever published by accident. The two tab icons are .png files the page needs,
+// and on December 23, 2026 they were nearly left behind: the page would have asked for two files the published site did not have.
+{ const html = read('index.html'), asked = [...html.matchAll(/(?:href|src)="([^"#:]+)"/g)].map(m => m[1]), ignore = fs.readFileSync(path.join(__dirname, '..', '.gitignore'), 'utf8').split(/\r?\n/).map(l => l.trim());
+  A.ok(asked.length > 15, 'index.html should name its scripts, its style sheet and its icons.');
+  for (const f of asked) A.ok(fs.existsSync(path.join(APP, f)), `index.html asks for ${f}, and app/ has no such file.`);
+  for (const f of asked.filter(f => /\.png$/.test(f))) A.ok(!ignore.includes('*.png') || ignore.includes('!app/' + f), `${f} is a picture the page needs, and .gitignore would leave it out of what gets published. Add the line !app/${f} under *.png.`);
+  // The repo is public. The outside audit, its tests, the cut list and the saved versions are the owner's working papers and stay off GitHub.
+  for (const d of ['audit/', 'tests-audit/', 'cuts/', 'backups/']) A.ok(ignore.includes(d), `.gitignore should leave out ${d}. The repo is public.`);
+  for (const f of asked) for (const rule of ['*.pdf', '*ranscript*.txt']) A.ok(!new RegExp('^' + rule.replace(/[.]/g, '\\.').replace(/[*]/g, '.*') + '$').test(f), `index.html asks for ${f}, which .gitignore leaves out.`); }
+

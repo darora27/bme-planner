@@ -1,3 +1,4 @@
+require('./kept.js'); // the program is tested on the kept copy of the records, not on today's. tests/kept.js says why.
 // Internships and co-ops. Run with node test-work.js
 const A=require('assert'),{PROGS}=require('../app/plan.js'),P=PROGS.bme,O=require('../app/optimize.js').OPTS.bme,T=require('../app/transcript.js');
 const f=P.fresh(),add=(p,L)=>P.clean({...p,work:[...p.work,...L.map(([kind,t],i)=>({id:'w'+t,kind,t,name:''}))]}),ok=p=>{const c=P.courses(p);A.deepEqual(P.issues(c),{});A(!c.some(x=>!x.gone&&!x.done&&P.busy(p,x.t)),'a class sits in a work term');A(!c.some(P.wrongTerm),'wrong season '+c.filter(P.wrongTerm).map(x=>x.code));const h={};for(const x of c)h[x.t]=(h[x.t]||0)+x.hrs;A(Math.max(...Object.keys(h).filter(t=>t>0).map(t=>h[t]))<=18);A.equal(c.reduce((a,x)=>a+x.hrs,0),128);return p};

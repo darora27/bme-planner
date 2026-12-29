@@ -1,3 +1,4 @@
+require('./kept.js'); // the program is tested on the kept copy of the records, not on today's. tests/kept.js says why.
 // Lock and unlock for transcript students, at the level of the plan itself. Run with node tests/test-past.js
 // The clicks are tested in tests/paths/past.spec.js. This file checks the three things the plan has to get right:
 // 1. Old saved plans open with the past locked, and the switch survives a save.

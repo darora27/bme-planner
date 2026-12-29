@@ -17,7 +17,8 @@ test('the plan is still there after a reload', async ({ page }) => {
   await page.keyboard.type('APPH 1040');
   await page.keyboard.press('Enter');
   await page.keyboard.press('3');
-  await expect(page.locator('#toast')).toHaveText('APPH 1040 moved to semester 3.');
+  // Changed on purpose on December 25, 2026, with the cut list (32): this message is read out by a screen reader and no longer shown, so the test reads the line it is read from.
+  await expect(page.locator('#said')).toHaveText('APPH 1040 moved to semester 3.');
   const before = await plan(page);
   expect(before.sem['APPH 1040']).toBe(3);
 
@@ -69,7 +70,8 @@ for (const [what, value] of [
     await page.keyboard.type('APPH 1040');
     await page.keyboard.press('Enter');
     await page.keyboard.press('3');
-    await expect(page.locator('#toast')).toHaveText('APPH 1040 moved to semester 3.');
+    // Changed on purpose on December 25, 2026, with the cut list (32): this message is read out by a screen reader and no longer shown, so the test reads the line it is read from.
+    await expect(page.locator('#said')).toHaveText('APPH 1040 moved to semester 3.');
     expect((await saved(page)).plans.find(x => !x.del).p.sem['APPH 1040']).toBe(3);
   });
 }
@@ -81,7 +83,7 @@ const moveAndSave = async page => {
   await page.keyboard.type('APPH 1040');
   await page.keyboard.press('Enter');
   await page.keyboard.press('3');
-  await expect(page.locator('#toast')).toHaveText('APPH 1040 moved to semester 3.');
+  await expect(page.locator('#said')).toHaveText('APPH 1040 moved to semester 3.');
   await page.keyboard.press('Escape');
   await page.locator('#plans').click();
   const download = page.waitForEvent('download');

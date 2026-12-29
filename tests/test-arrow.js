@@ -4,7 +4,9 @@
 // is there there should not be arrows because those block you from seeing the bar".
 //
 // So with Tiers off a line has no arrowhead. It ends blunt, just short of the tier bar of the class it runs to. With Tiers on there is no bar,
-// and a line ends in an arrowhead at the edge of the class. And that arrowhead is always a whole arrow. The day before he had written that
+// and until December 24, 2026 a line then ended in an arrowhead at the edge of the class. That day he took the arrowheads out, so a line is drawn
+// the same way with Tiers on or off (see the end of this file). The arithmetic below still guards the arrowhead code, which is kept but unused.
+// And that arrowhead is always a whole arrow. The day before he had written that
 // "the arrow part of the line still flickers and glitches". Two things were behind that, both in the line shader in app/scene.js.
 //
 // 1. A line is a tube. One ring of the tube sits exactly where the arrowhead begins, and the shader makes the tube wide from that ring to the tip.
@@ -53,12 +55,41 @@ has('float rad=left<head+${SLACK}?r*fat*left/head:r;', 'the shader should make t
 has('wire.head = h;', 'wire() should keep the real length of the head for the shader');
 has('.setLength(h + SLACK * 2).add(end);', 'wire() should put the ring before the head 2 SLACK further back');
 has('U.head.value = wire.head;', 'each line should hand the shader the real length of its head');
-// Never drawn in part: before the head, the line stops at the point it has drawn to. The head itself shows only once the line has reached it, and fades in whole.
-has('if(vS<base?vS>front+.001:front<base)discard;', 'the shader should never uncover the arrowhead a slice at a time');
-has('alpha*(vS<base?1.:smoothstep(base,base+head*.4,front))', 'the arrowhead should fade in whole');
+// An arrowhead is never drawn in part: before the head, the line stops at the point it has drawn to. The head itself shows only once the line has reached it, and fades in whole.
+// A blunt end is the opposite. The owner, later the same day: "it draws the line 99% and then stops for a millisecond and then finishes the last 1%".
+// Filmed frame by frame, two things made that. The short cap of a blunt end was held back like an arrowhead, so the line reached it, waited 8 frames, and then the cap appeared.
+// And the ease the drawing follows slows for ever, so with the cap let through it still crept in over half a second, a pixel at a time.
+// Now only an end wide enough to be an arrowhead is held back, and the front of a blunt line runs LEAD ahead of the ease, so the line reaches its tip while it is still moving.
+// A line with an arrowhead is left exactly as it was. Its head shows whole while the line is still moving and covers the slow part, and the owner had no complaint about it.
+has('bool arrow=fat>1.5;float front=grow*len*(arrow?1.:${LEAD}),base=len-head-${SLACK * 2.25};', 'the front of a blunt line should run LEAD ahead of the ease, so the line lands on the class and does not creep up to it. A line with an arrowhead keeps the plain ease.');
+has('bool tip=arrow&&vS>=base;if(tip?front<base:vS>front+.001)discard;', 'the shader should hold back an arrowhead until the line reaches it, and draw a blunt end straight through');
+has('alpha*(tip?smoothstep(base,base+head*.4,front):1.)', 'the arrowhead should fade in whole, and a blunt end should not fade at all');
+A.ok(/uniform float alpha,dash,len,flow,glow,grow,head,fat;/.test(src), 'the part of the shader that colors a line has to know fat, to tell an arrowhead from a blunt end');
+const LEAD = +(src.match(/\bLEAD = ([\d.]+)/) || [])[1];
+A.ok(LEAD >= 1.02 && LEAD <= 1.05, 'scene.js should set LEAD, how far the front of a line runs ahead of the ease. Under 1.02 the line creeps up to the class again, over 1.05 it stops with a jolt.');
+// The same rule in plain numbers. How far along a line is drawn, for every step of its drawing: the furthest point the shader does not throw away.
+{ const shown = (fat, len, head, grow) => { const arrow = fat > 1.5, front = grow * len * (arrow ? 1 : LEAD), base = len - head - SLACK * 2.25; let far = 0; for (let v = 0; v <= len + 1e-9; v += len / 4000) { const tip = arrow && v >= base; if (!(tip ? front < base : v > front + .001)) far = v; } return far; };
+  const len = 4, steps = Array.from({ length: 400 }, (_, i) => 1 - Math.exp(-i / 40));
+  // A blunt end, as with Tiers off: the drawn length keeps up with the front all the way, so there is no wait and no jump at the end.
+  for (const g of steps) A.ok(Math.abs(shown(1, len, .024 * .6, g) - Math.min(len, g * len * LEAD)) < .004, 'with a blunt end the line should be drawn exactly as far as its front has come, right up to its tip');
+  // An arrowhead, as with Tiers on: nothing of the head shows until the line reaches it, and then all of it does.
+  const head = .024 * 8.5, base = len - head - SLACK * 2.25;
+  for (const g of steps) { const far = shown(3.2, len, head, g); A.ok(g * len < base ? far <= base + .002 : far > len - .002, 'an arrowhead should be hidden until the line reaches it and then shown whole, on the plain ease'); }
+  // The landing, with the ease scene.js really uses, at 60 frames a second.
+  const dampText = (src.match(/function damp\(o, k, to, time, dt\) \{[^\n]*\}/) || [])[0], time = +(src.match(/damp\(L, 'grow', 1, (\.\d+), dt\)/) || [])[1];
+  A.ok(dampText && time > 0, 'scene.js should ease the drawing of a line with damp(L, \'grow\', 1, time, dt)');
+  const damp = new Function(dampText + '; return damp;')(), L = { grow: 0, v: {} }, at = []; for (let i = 0; i < 400; i++) { damp(L, 'grow', 1, time, 1 / 60); at.push(L.grow); }
+  const land = at.findIndex(g => g * LEAD >= 1);
+  A.ok(land > 0 && land < 85, 'a blunt line should be whole in under a second and a half. Without LEAD it took over two and a half.');
+  A.ok((at[land] - at[land - 1]) * LEAD > .001, 'a blunt line should still be moving when it reaches its tip. If it has all but stopped by then, the last pixels come one at a time and it looks like a hitch.');
+  // The two ends sit either side of the line the shader draws between them.
+  A.ok(1 < 1.5 && 1 + 2.2 > 1.5, 'the shader tells a blunt end (fat 1) from an arrowhead (fat 3.2) at 1.5'); }
 
-// The rule about Tiers. hd runs from 0, a blunt end short of the bar, to 1, an arrowhead at the edge of the class, and it follows Tiers.
-has("damp(L, 'hd', M.tier ? 1 : 0, .2, dt)", 'the end of a line should follow Tiers: an arrowhead with Tiers on, none with Tiers off');
+// The rule about Tiers. hd runs from 0, a blunt end short of the bar, to 1, an arrowhead at the edge of the class. From December 22 to 24, 2026 it followed Tiers.
+// On December 24 the owner wrote "for tiered i no longer want arrows for the lines i just want it to be how the lines are with no tiers. like exactly the same".
+// So this test, which used to look for hd following Tiers, now looks for hd held at 0 and for nothing in the line code that asks about Tiers.
+has('L.hd = 0;', 'no line has an arrowhead, with Tiers on or off, so hd stays at 0');
+A.ok(!src.includes("'hd', M.tier") && !src.includes('L.hd = M.tier'), 'the end of a line follows Tiers again. The owner took the arrowheads out on December 24, 2026.');
 has('U.fat.value = 1 + 2.2 * L.hd;', 'with Tiers off the end of a line is no wider than the line (1), with Tiers on it is an arrowhead (3.2)');
 has('L.r * (.6 + 7.9 * L.hd)', 'with Tiers off the end piece is a short blunt cap, with Tiers on it is as long as an arrowhead');
 has('eb = (s > 0 && B.lv ? BAR + (1.02 - BAR) * L.hd : 1.02) * kb', 'a line that comes in on the side of the tier bar should stop short of the bar while Tiers is off');

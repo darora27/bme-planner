@@ -5,8 +5,10 @@ const { SOPHOMORE, pdf } = require('./made-up');
 
 // Click Upload on the welcome prompt and hand the file picker a file.
 async function upload(page, file) {
+  // "I already go to Tech" opens a small screen with two ways in, and the first one opens the file picker.
+  await page.locator('#tour').getByRole('button', { name: 'I already go to Tech' }).click();
   const picker = page.waitForEvent('filechooser');
-  await page.locator('#tour').getByRole('button', { name: 'Upload' }).click();
+  await page.locator('#tour').getByRole('button', { name: 'Upload my transcript' }).click();
   await (await picker).setFiles(file);
 }
 
@@ -48,9 +50,10 @@ test('a made up transcript fills in the past semesters', async ({ page }) => {
   await upload(page, { name: 'made-up-transcript.txt', mimeType: 'text/plain', buffer: Buffer.from(SOPHOMORE) });
   await expectSophomorePlan(page);
 
-  // Grades are kept only because the box on the review screen was ticked, and only in this browser.
+  // Changed on purpose on December 26, 2026 (audit, Part 1 item 19): this expected the eight grades to be kept, because the box on the review screen started ticked.
+  // It starts off now. Nothing was asked for here, so nothing is kept. 1.19c in audit.spec.js ticks the box and finds the eight.
   const kept = (await saved(page)).plans[0].p.grades;
-  expect(Object.keys(kept).length).toBe(8);
+  expect(Object.keys(kept).length).toBe(0);
 });
 
 test('the same transcript as a PDF reads the same way', async ({ page }) => {

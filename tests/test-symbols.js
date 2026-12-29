@@ -48,15 +48,37 @@ A.ok(/<select id="lines" aria-label="Which lines to show" title="Lines[^"]*">/.t
 A.deepStrictEqual([...box.matchAll(/<option value="(\w+)">([^<]+)<\/option>/g)].map(m => m[1] + ': ' + m[2]), ['all: All lines', 'direct: Direct lines', 'none: No lines'], 'the three choices keep their words');
 A.ok(/\$\('linesbox'\)\.dataset\.v = ui\.lines/.test(ui), 'ui.js should tell the lines box which choice is on, so the right drawing shows');
 
-// Two sentences on the page name a header button. With no word on the button, each one shows the button's own drawing
+// One sentence on the page names a header button (two until December 24, 2026). With no word on the button, each one shows the button's own drawing
 // next to the name. sym() copies the drawing from the header, so a sentence can never show an old symbol.
 A.ok(ui.includes("sym = i => $(i).querySelector('svg').outerHTML"), 'ui.js should have sym(), which copies the drawing from a header button');
 A.ok(ui.includes("Press Optimize${gr ? '' : `, the ${sym('opt')} button at the top,`}"), 'the message that says to press Optimize should show the Optimize symbol');
-A.ok(ui.includes("on the same scale as Tiers ${sym('tiers')}."), 'the GPA note that names Tiers should show the Tiers symbol');
+// Changed on purpose on December 24, 2026, with the cut list (18): the note on a minor's card no longer names Tiers, so its small pyramid went with the word. No sentence shows the Tiers drawing now.
+// Changed on purpose on December 25, 2026: nothing is marked older since every class was read off Course Critique, so the note no longer says what older means.
+A.ok(!ui.includes("sym('tiers')") && ui.includes('Average GPA from Course Critique. Small classes can swing a lot.'), 'the GPA note on a minor should no longer name Tiers or show its symbol');
 
 // The test has to be able to see the mistakes it guards against.
 A.ok(wrong('<button id="build" aria-label="Build" title="Build">Build</button>', 'Build'), 'a button with a word and no drawing should fail');
 A.ok(wrong('<button id="build" title="Build"><svg aria-hidden="true"></svg></button>', 'Build'), 'a symbol with no name should fail');
 A.ok(wrong('<button id="build" aria-label="Build"><svg aria-hidden="true"></svg></button>', 'Build'), 'a symbol with no tooltip should fail');
 A.strictEqual(wrong('<button id="build" aria-label="Build" title="Build. Add classes"><svg aria-hidden="true"><path d="M1 1"/></svg></button>', 'Build'), '', 'a named symbol should pass');
+// ---------- a name under each symbol, at every width
+// The owner said yes to a name under each symbol on a phone, and that evening on a computer too ("yes names", December 24, 2026). The style sheet draws the name from
+// data-n, so a button still holds no words of its own. What it looks like at each width is held by tests/paths/names.spec.js. This holds the three rules behind it.
+{ const css = fs.readFileSync(path.join(APP, 'style.css'), 'utf8');
+  // Every symbol button in the header says its name in data-n. The lines menu and the lock get theirs from the style sheet.
+  for (const [mark, name] of [['data-view="stack"', 'Stack'], ['data-view="flat"', 'Flat'], ['id="tiers"', 'Tiers'], ['id="build"', 'Build'], ['id="opt"', 'Optimize'], ['id="morebtn"', 'More'], ['id="findb"', 'Find'], ['id="undo"', 'Undo']]) {
+    const b = button(html, mark); A.ok(b, `no button with ${mark}`); A.strictEqual(attr(b, 'data-n'), name, `The ${name} symbol should carry its name in data-n.`); }
+  A.ok(css.includes('header #linesbox::after{content:"Lines"') && css.includes('header #lock[aria-pressed=false]::after{content:"Locked"}') && css.includes('header #lock[aria-pressed=true]::after{content:"Unlocked"}'), 'The lines menu and the lock should get their names from the style sheet.');
+  // The rule that draws the names is not inside a rule for one width. It was inside max-width:560px while the names were for a phone only.
+  const at = css.indexOf('\nheader [data-n]::after,header #lock::after,header #linesbox::after{content:attr(data-n);');
+  A.ok(at > 0, 'style.css should draw the name under a symbol from data-n, in a rule that starts its own line.');
+  const before = css.slice(0, at), open = (before.match(/@media[^{]*\{/g) || []).length;
+  // Count the braces of the rules before it: every @media opened before the names has to be closed again.
+  let depth = 0; for (const ch of before.replace(/\/\*[\s\S]*?\*\//g, '')) { if (ch === '{') depth++; else if (ch === '}') depth--; }
+  A.strictEqual(depth, 0, 'The rule that draws the names sits inside another rule, so it would only hold at some widths.');
+  A.ok(open > 0, 'style.css should have rules for widths before the names.');
+  // Room under each row where the header wraps, and the More menu and the message box clear of the names.
+  A.ok(css.includes('@media(max-width:820px){header [data-n],header #lock,header #linesbox,header .seg,header .brand,header .stat{margin-bottom:16px}'), 'Where the header wraps into rows, each row needs room for its names.');
+  A.ok(css.includes('@media(min-width:821px){#more{top:68px}}'), 'On a computer the More menu should open under the names.');
+  A.ok(css.includes('#toast{top:calc(var(--head,92px) + 12px)}') && ui.includes("document.documentElement.style.setProperty('--head', document.querySelector('header').offsetHeight + 'px');"), 'Where the header wraps, the message box should sit just under it, however tall it is.'); }
 console.log('ok');

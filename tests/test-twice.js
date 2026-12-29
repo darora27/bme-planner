@@ -1,3 +1,4 @@
+require('./kept.js'); // the program is tested on the kept copy of the records, not on today's. tests/kept.js says why.
 const P=require('../app/plan.js'),O=require('../app/optimize.js'),A=require('assert');let p=P.fresh();p.pick={'Depth Elective 1':'BMED 3201','Humanities 1':'ID 2202','Humanities 2':'ARBC 1501','Breadth Elective 1':'LING 3100'};p.minors=['aiml'];p=P.clean(p);
 const n=P.courses(p).length;let q=P.cover(p,'Breadth Elective 5','BMED 3201');A.equal(P.courses(q).length,n-1);A.deepEqual(P.covered(q).map(x=>[x.by,x.kind,x.hrs]),[['BMED 3201','breadth',3]]);A.deepEqual(P.clean(JSON.parse(JSON.stringify(q))),q);
 q=P.cover(q,'Humanities 2','LING 3100');const a=P.courses(q).find(c=>c.code==='ARBC 1501');A(a&&a.ft,'the replaced class stays but stops counting');A.equal(P.covered(q).length,2);
